@@ -25,8 +25,7 @@
   };
   function populateModules() {
     moduleSelect.replaceChildren();
-    // O Módulo 1 disponibiliza exclusivamente o administrador nesta lista.
-    // Os perfis especializados dos Módulos 2–8 permanecem intactos.
+    // Exibe o administrador do Módulo 1 e todos os perfis dos módulos 2–8.
     S.MODULES.filter(mod => Number(mod.id) >= 1 && Number(mod.id) <= 8).forEach(mod => {
       const opt = document.createElement("option");
       opt.value = String(mod.id);
@@ -38,11 +37,13 @@
   function populateRoles() {
     roleSelect.replaceChildren();
     const moduleId = Number(moduleSelect.value);
-    const roles = moduleId === 1
-      ? [S.findRole("admin")].filter(Boolean)
-      : moduleId >= 2 && moduleId <= 8
-        ? S.rolesForModule(moduleId, false)
-        : [];
+    // O administrador precisa estar aqui mesmo quando uma base local antiga
+    // salvou um catálogo de perfis incompleto.
+    const admin = S.findRole("admin") || S.DEFAULT_ROLES?.find(r => r.key === "admin") || {
+      key: "admin", label: "Administrador do sistema", module: 1, initials: "AD"
+    };
+    const roles = moduleId === 1 ? [admin] :
+      moduleId >= 2 && moduleId <= 8 ? S.rolesForModule(moduleId, false) : [];
     roles.forEach(role => {
       const opt = document.createElement("option");
       opt.value = role.key;
@@ -59,9 +60,11 @@
   trigger.addEventListener("click", () => setOpen(panel.hidden));
   moduleSelect.addEventListener("change", populateRoles);
   fillButton.addEventListener("click", () => {
-    const role = S.findRole(roleSelect.value);
+    const role = S.findRole(roleSelect.value) || (roleSelect.value === "admin" ? {key:"admin",label:"Administrador do sistema",module:1,initials:"AD"} : null);
     if (!role) return;
-    const acc = accountForRole(role);
+    const acc = role.key === "admin"
+      ? (S.DEMO_ACCOUNTS["admin@sistid.demo"] || {email:"admin@sistid.demo",password:"sistid123"})
+      : accountForRole(role);
     document.getElementById("loginEmail").value = acc.email;
     document.getElementById("loginPassword").value = acc.password;
     const err = document.getElementById("loginError");

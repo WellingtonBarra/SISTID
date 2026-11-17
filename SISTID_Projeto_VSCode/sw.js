@@ -1,13 +1,13 @@
 /* SISTID offline: guarda somente arquivos estáticos do protótipo.
  * Os cadastros continuam no armazenamento local do navegador (não são enviados pelo SW).
  * Alterar CACHE_VERSION quando houver mudanças no aplicativo. */
-const CACHE_VERSION = "sistid-static-v12-contraste-suave-20261116";
+const CACHE_VERSION = "sistid-static-v13-admin-scroll-20261117";
 const CACHE_PREFIX = "sistid-static-";
 const OFFLINE_FILES = [
   "./", "./index.html", "./manifest.webmanifest",
   "./assets/icon-192.png", "./assets/icon-512.png", "./assets/sistid-marca-oficial.png", "./assets/sistid-emblema.png",
   "./css/styles.css", "./css/auth.css", "./css/identidade-sistid.css", "./css/tema-sistid.css",
-  "./js/theme.js", "./js/data.js", "./js/roles.js", "./js/module-role-picker.js", "./js/utils.js", "./js/module-routing.js", "./js/auth.js",
+  "./js/theme.js", "./js/data.js", "./js/roles.js", "./js/demo-picker.js", "./js/module-role-picker.js", "./js/utils.js", "./js/module-routing.js", "./js/auth.js",
   "./js/app.js", "./js/crud.js", "./js/layout.js", "./js/offline.js",
   "./js/pages/dashboard.js", "./js/pages/institutions.js", "./js/pages/communities.js",
   "./js/pages/users.js", "./js/pages/access.js", "./js/pages/audit.js",
@@ -42,12 +42,13 @@ self.addEventListener("fetch", event => {
     }).catch(async () => (await caches.match(request, {ignoreSearch:true})) || (await caches.match(new URL("./index.html", self.registration.scope)))));
     return;
   }
-  // Arquivos de interface: imediatamente disponíveis no cache e atualizados ao trocar a versão do SW.
-  event.respondWith(caches.match(request, {ignoreSearch:true}).then(cached => cached || fetch(request).then(response => {
+  // Interface em rede: buscar a versão atual primeiro. O antigo cache-first
+  // mantinha demo-picker.js e CSS desatualizados mesmo após o push no GitHub.
+  event.respondWith(fetch(request).then(response => {
     if (response.ok) {
       const copy = response.clone();
       event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.put(request, copy)));
     }
     return response;
-  })));
+  }).catch(() => caches.match(request, {ignoreSearch:true})));
 });
