@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<script>if(new URLSearchParams(location.search).get('sistid')==='1')document.documentElement.classList.add('sistid-embedded');</script>
+<link rel="stylesheet" href="../../shared/embed.css">
+<script src="../../shared/embed.js" defer></script>
+</head>
+<body>
+
+  
+
+  <!-- Ícones reaproveitados na página -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  </svg>
+
+  <main class="home">
+
+    <a class="btn btn-primary btn-cta" href="cadastro.html">
+      <svg class="icon"><use href="#i-plus"/></svg>
+      Cadastrar documento
+    </a>
+
+    <!-- Indicadores -->
+    <section class="stats" aria-label="Indicadores">
+      <article class="stat">
+        <div class="stat-top">
+          <span>Documentos cadastrados</span>
+          <span class="chip"><svg class="icon"><use href="#i-file"/></svg></span>
+        </div>
+        <strong class="stat-number">1.248</strong>
+      </article>
+      <article class="stat">
+        <div class="stat-top">
+          <span>Categorias documentais</span>
+          <span class="chip"><svg class="icon"><use href="#i-database"/></svg></span>
+        </div>
+        <strong class="stat-number">18</strong>
+        <small>6 categorias com mais movimentação</small>
+      </article>
+      <article class="stat">
+        <div class="stat-top">
+          <span>Documentos atualizados recentemente</span>
+          <span class="chip"><svg class="icon"><use href="#i-branch"/></svg></span>
+        </div>
+        <strong class="stat-number">42</strong>
+        <small>42 atualizados nos últimos 7 dias</small>
+      </article>
+    </section>
+
+    <!-- Atalhos -->
+    <nav class="shortcuts" aria-label="Seções">
+      <a class="shortcut" href="#">
+        <div class="shortcut-top">
+          <span class="chip"><svg class="icon"><use href="#i-file-text"/></svg></span>
+          <span class="shortcut-n">1</span>
+        </div>
+        <h3>Documentos</h3>
+        <p>Consulte, cadastre e organize documentos institucionais.</p>
+      </a>
+      <a class="shortcut" href="#">
+        <div class="shortcut-top">
+          <span class="chip"><svg class="icon"><use href="#i-archive"/></svg></span>
+          <span class="shortcut-n">2</span>
+        </div>
+        <h3>Repositório institucional</h3>
+        <p>Acesse arquivos armazenados e acompanhe o volume do repositório.</p>
+      </a>
+      <a class="shortcut" href="#">
+        <div class="shortcut-top">
+          <span class="chip"><svg class="icon"><use href="#i-branch"/></svg></span>
+          <span class="shortcut-n">3</span>
+        </div>
+        <h3>Controle de versões</h3>
+        <p>Verifique histórico, revisões e evolução dos documentos.</p>
+      </a>
+      <a class="shortcut" href="#">
+        <div class="shortcut-top">
+          <span class="chip"><svg class="icon"><use href="#i-search"/></svg></span>
+          <span class="shortcut-n">4</span>
+        </div>
+        <h3>Pesquisa documental</h3>
+        <p>Localize registros por termos, categorias e metadados.</p>
+      </a>
+    </nav>
+
+    <!-- Lista recente -->
+    <section class="recent">
+      <div class="recent-head">
+        <h2>Documentos adicionados recentemente</h2>
+        <a href="#">Ver todos</a>
+      </div>
+      <ul class="doc-list">
+        <li>
+          <a href="#">
+            <span class="chip"><svg class="icon"><use href="#i-file-text"/></svg></span>
+            <span class="doc-info">
+              <strong>Relatório de levantamento documental</strong>
+              <small>Tipo: Relatório • Data: 22/10/2026 • Nível de acesso: Restrito</small>
+            </span>
+            <svg class="icon chevron"><use href="#i-right"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="chip"><svg class="icon"><use href="#i-file-text"/></svg></span>
+            <span class="doc-info">
+              <strong>Mapa de Uso do Solo - 2026</strong>
+              <small>Tipo: Mapa • Data: 15/10/2026 • Nível de acesso: Interno</small>
+            </span>
+            <svg class="icon chevron"><use href="#i-right"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="chip"><svg class="icon"><use href="#i-file-text"/></svg></span>
+            <span class="doc-info">
+              <strong>Ofício Circular nº 45/2026</strong>
+              <small>Tipo: Ofício • Data: 08/10/2026 • Nível de acesso: Público</small>
+            </span>
+            <svg class="icon chevron"><use href="#i-right"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="chip"><svg class="icon"><use href="#i-file-text"/></svg></span>
+            <span class="doc-info">
+              <strong>Termo de referência para levantamento territorial</strong>
+              <small>Tipo: Termo de referência • Data: 01/10/2026 • Nível de acesso: Confidencial</small>
+            </span>
+            <svg class="icon chevron"><use href="#i-right"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+<script src="page-hooks.js"></script>
+</body>
+</html>

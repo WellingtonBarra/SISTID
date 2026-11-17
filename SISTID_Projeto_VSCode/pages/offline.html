@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SISTID — Uso offline e segurança dos registros locais.">
+  <title>SISTID | Dados offline</title>
+  <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/identidade-sistid.css?v=modulo-botoes-v10">
+  <link rel="stylesheet" href="../css/tema-sistid.css?v=refinamento-v12">
+    <script src="../js/theme.js"></script>
+    <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1731">
+<script>if(new URLSearchParams(location.search).get('sistid')==='1')document.documentElement.classList.add('sistid-embedded');</script>
+<link rel="stylesheet" href="../../shared/embed.css">
+<script src="../../shared/embed.js" defer></script>
+</head>
+<body data-page="offline">
+  <div id="app-root"></div>
+  <template id="page-template">
+    <section class="page-head"><div><div class="eyebrow">Cadastros em campo</div><h1>Dados offline</h1><p>Prepare o aparelho antes da viagem e mantenha uma cópia dos cadastros feitos neste navegador.</p></div></section>
+    <div class="notice"><b>Protótipo acadêmico:</b> o modo offline não torna os dados seguros. Não registre dados sensíveis ou reais de comunidades sem autorização, proteção do aparelho, criptografia e uma política de coleta apropriada.</div>
+    <section class="offline-grid">
+      <article class="panel offline-panel">
+        <span class="offline-icon">◉</span><h2>Pronto para trabalhar sem rede?</h2>
+        <p><b id="offlineConnectionText">Verificando rede</b></p>
+        <p id="offlineInstallText">Verificando cache do aplicativo...</p>
+        <ol class="offline-steps"><li>Conecte o aparelho à internet uma vez.</li><li>Abra o SISTID e navegue pelas telas que irá utilizar.</li><li>Teste desligando a conexão e abrindo novamente o site no mesmo navegador.</li><li>Faça uma cópia dos registros ao terminar a atividade.</li></ol>
+        <p class="offline-hint">Para ativar o cache, o site precisa ser servido por HTTPS ou localhost. Abrir um HTML diretamente em <code>file://</code> não instala o aplicativo offline.</p>
+      </article>
+      <article class="panel offline-panel">
+        <span class="offline-icon">⇩</span><h2>Cópia dos cadastros</h2>
+        <p>Exporte as <b>instituições e comunidades</b> registradas neste dispositivo para um arquivo JSON. Esta cópia pode ser importada posteriormente, inclusive sem internet.</p>
+        <div class="offline-numbers"><div><strong id="offlineInstitutions">0</strong><small>Instituições locais</small></div><div><strong id="offlineCommunities">0</strong><small>Comunidades locais</small></div></div>
+        <div class="offline-buttons"><button id="offlineBackup" type="button" class="btn btn-primary">↓ Exportar cópia local</button><label for="offlineImport" class="btn offline-upload" id="offlineImportLabel">↑ Importar cópia</label><input id="offlineImport" type="file" accept=".json,application/json" hidden></div>
+        <p class="offline-message" id="offlineMessage" role="status" aria-live="polite"></p>
+        <p class="offline-hint"><b>Atenção:</b> o arquivo não é criptografado. Não inclui senhas nem cria contas de acesso. A importação adiciona registros novos, sem substituir automaticamente os existentes. Não há sincronização automática entre celulares.</p>
+      </article>
+    </section>
+    <section class="panel offline-explain"><h2>Onde meus dados ficam?</h2><p>Os cadastros são armazenados <b>neste navegador e neste dispositivo</b>. Outro aparelho não receberá os mesmos registros sozinho. Limpar os dados do navegador, desinstalar o aplicativo ou perder o aparelho pode apagar os cadastros. O cache offline guarda a interface; o arquivo exportado é uma cópia separada dos registros.</p><p>O controle de acesso desta demonstração funciona somente na interface e não substitui autenticação no servidor. Para coleta real em aldeias, a próxima etapa deve incluir armazenamento criptografado, sincronização segura com resolução de conflitos e procedimentos de consentimento definidos com as comunidades.</p></section>
+  </template>
+  <script src="../js/data.js"></script><script src="../js/roles.js"></script><script src="../js/utils.js"></script><script src="../js/layout.js"></script><script src="../js/app.js"></script><script src="../js/pages/offline-page.js"></script><script src="../js/offline.js"></script>
+</body>
+</html>

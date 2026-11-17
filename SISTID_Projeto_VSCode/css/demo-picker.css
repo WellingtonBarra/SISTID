@@ -1,0 +1,19 @@
+/* Seletor discreto de contas: somente no login demonstrativo. */
+#loginForm { position:relative; }
+.quick-demo-anchor { position:absolute; top:0; right:0; z-index:30; }
+.quick-demo-trigger { display:grid; place-items:center; width:29px; height:29px; padding:4px; border:1px solid transparent; border-radius:8px; color:var(--text-muted,#63766c); background:transparent; opacity:.26; cursor:pointer; transition:opacity .18s,background .18s,color .18s; }
+.quick-demo-trigger:hover,.quick-demo-trigger:focus-visible,.quick-demo-trigger[aria-expanded="true"] { opacity:1; color:#28634d; background:rgba(40,99,77,.09); border-color:rgba(40,99,77,.15); }
+.quick-demo-panel { position:absolute; top:34px; right:0; width:min(306px,calc(100vw - 42px)); box-sizing:border-box; padding:15px; border:1px solid #d6e1d9; border-radius:13px; background:#fff; color:#243e33; box-shadow:0 12px 36px rgba(15,50,37,.17); font-size:12px; }
+.quick-demo-panel[hidden] { display:none !important; }
+.quick-demo-panel strong { display:block; font-size:13px; margin:0 0 4px; }
+.quick-demo-panel p { font-size:11px; line-height:1.4; color:#65756c; margin:0 0 12px; }
+.quick-demo-panel label { display:block; font-weight:650; margin:8px 0 4px; font-size:11px; }
+.quick-demo-panel select { width:100%; min-width:0; height:36px; padding:5px 8px; border:1px solid #d7e2da; background:#f9fbfa; color:#234235; border-radius:7px; font:inherit; }
+.quick-demo-panel .quick-demo-fill { display:block; width:100%; border:0; border-radius:8px; background:#28634d; color:white; font-weight:650; cursor:pointer; margin:13px 0 8px; min-height:36px; }
+.quick-demo-panel small { color:#6a7770; line-height:1.4; display:block; font-size:10px; }
+html[data-theme="dark"] .quick-demo-trigger { color:#afc5bf; }
+html[data-theme="dark"] .quick-demo-trigger:hover,html[data-theme="dark"] .quick-demo-trigger[aria-expanded="true"] { color:#e6fff0; background:#365346; }
+html[data-theme="dark"] .quick-demo-panel { background:#1b2937; color:#f1f6f5; border-color:#526778; box-shadow:0 12px 36px rgba(0,0,0,.4); }
+html[data-theme="dark"] .quick-demo-panel p,html[data-theme="dark"] .quick-demo-panel small { color:#c2d0d6; }
+html[data-theme="dark"] .quick-demo-panel select { background:#2b3a49; color:#f6f8fc; border-color:#60717e; }
+@media (max-width:540px) { .quick-demo-anchor { right:0; } .quick-demo-panel { right:0; } }

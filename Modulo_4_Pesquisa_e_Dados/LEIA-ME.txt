@@ -1,0 +1,44 @@
+SISTID — MÓDULO 4: PESQUISA E GESTÃO DE DADOS
+CONVERSÃO PARA SIMULAÇÃO ESTÁTICA (HTML/CSS/JS)
+
+COMO ABRIR:
+1. Extraia todo o ZIP.
+2. Abra index.html com Firefox ou Chrome.
+3. Clique na bolinha do perfil no canto superior direito para alternar entre:
+   Pesquisador, Técnico de Campo, Liderança Comunitária, Gestor FUNAI e Administrador.
+4. Navegue pelo menu lateral de referência SISTID ou pelos cartões do painel.
+
+ESTRUTURA:
+index.html — casca estática e cabeçalho
+app.js — telas, eventos, lógica demonstrativa e armazenamento local
+style.css — ajustes de interface, escala visual 90% e correção da altura
+original-styles.css / original-modules.css — estilos originais preservados do React
+sidebar.html/css/js — barra lateral de referência do SISTID, adaptada ao Módulo 4
+logo-sistid.png — logo original do repositório
+
+ORIGEM: ZIP sistid-modulo4-main.zip. Frontend original React/Vite e backend FastAPI/SQLite.
+A versão estática não exige Python, Node, npm ou servidor local.
+
+ALCANCE DESTA CONVERSÃO:
+- Interface visual inspirada diretamente no CSS e na organização de telas do repositório original.
+- Pesquisas: listagem, cadastro, edição, duplicação, publicação, arquivamento e exclusão;
+  construtor de questões com tipos e atribuição de equipe.
+- Indicadores: cadastro, catálogo, valores locais e exportação CSV.
+- Bases: catálogo, classificação, versões e restauração simulada.
+- Fontes oficiais: catálogo e amostras fictícias; NÃO há conexão a APIs reais.
+- Campo: coleta demonstrativa em localStorage e indicação de pendências.
+- Dados comunitários: aprovação, rejeição, solicitação de correção e histórico local.
+- Troca entre cinco perfis pelo avatar, sem autenticação real.
+- Menu lateral único de referência e escala 90%.
+
+LIMITAÇÕES:
+- Não constitui uma conversão 1:1 do backend: FastAPI, SQLite, jobs ETL, integração REST,
+  autenticação, gestão de dados sensíveis e sincronização entre dispositivos NÃO existem aqui.
+- As telas são uma reconstrução funcional em JavaScript nativo, não um build React.
+- Dados ficam apenas no armazenamento local deste navegador/dispositivo.
+- Não usar informações reais ou sensíveis de comunidades indígenas neste protótipo.
+- Para restauração dos dados iniciais, apague os dados locais deste site no navegador.
+- Fontes Google Sans Flex / Material Symbols exigem internet para carregar da Google Fonts;
+  o navegador utiliza fontes de fallback quando offline.
+
+ARQUIVOS FORNECIDOS PARA REFERÊNCIA: ERS_Modulo4_SISTID.docx; escopo RF01–RF17.

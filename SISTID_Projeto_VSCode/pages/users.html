@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SISTID — Usuários. Protótipo acadêmico.">
+    <title>SISTID | Usuários</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/identidade-sistid.css?v=modulo-botoes-v10">
+    <link rel="stylesheet" href="../css/tema-sistid.css?v=refinamento-v12">
+    <script src="../js/theme.js"></script>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#0b1731">
+<script>if(new URLSearchParams(location.search).get('sistid')==='1')document.documentElement.classList.add('sistid-embedded');</script>
+<link rel="stylesheet" href="../../shared/embed.css">
+<script src="../../shared/embed.js" defer></script>
+</head>
+<body data-page="users">
+    <div id="app-root"></div>
+    <template id="page-template">
+        <section class="page-head">
+            <div><div class="eyebrow">Administração de contas</div><h1>Usuários</h1><p>Cadastre, edite, aprove, desative ou exclua usuários. Contas de demonstração e a sua própria conta ficam protegidas.</p></div>
+            <button class="btn btn-primary" id="addRecordButton" type="button">＋ Cadastrar usuário</button>
+        </section>
+        <div class="toolbar">
+            <div class="search"><input id="tableSearch" type="search" placeholder="Pesquisar por nome, e-mail, vínculo ou situação..." aria-label="Pesquisar registros"></div>
+            <select class="filter" id="statusFilter" aria-label="Filtrar pela situação"><option value="">Todas as situações</option><option>Ativo</option><option>Em análise</option><option>Inativo</option><option>Recusado</option></select>
+            <button class="btn" id="exportButton" type="button">⇩ Exportar CSV</button>
+        </div>
+        <section class="panel">
+            <div class="panel-head"><div><h2>Registros</h2><p id="resultCount">Carregando registros...</p></div><span class="tag tag-gray">Dados locais</span></div>
+            <div class="table-wrap">
+                <table class="data-table"><thead><tr><th>Usuário</th><th>E-mail</th><th>Vínculo</th><th>Perfil</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="tableBody"></tbody></table>
+                <div id="emptyState" class="empty" style="display:none">Nenhum registro encontrado para essa pesquisa.</div>
+            </div>
+        </section>
+        <div class="banner"><div class="banner-icon">ⓘ</div><div><strong>Importante para a validação</strong><p>Os campos mostrados são ilustrativos. A versão definitiva deverá usar somente dados necessários, autorizados e validados com as partes interessadas.</p></div></div>
+    </template>
+    <script src="../js/data.js"></script>
+    <script src="../js/roles.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/module-role-picker.js"></script>
+    <script src="../js/crud.js"></script>
+    <script src="../js/pages/users.js"></script>
+    <script src="../js/offline.js"></script>
+</body>
+</html>

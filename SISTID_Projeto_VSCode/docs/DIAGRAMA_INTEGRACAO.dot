@@ -1,0 +1,21 @@
+digraph SISTID {
+  graph [rankdir=LR,bgcolor="white",pad=0.4,nodesep=0.65,ranksep=0.65,fontname="DejaVu Sans",label="SISTID • complementação dos casos de uso do Módulo 1 (UC16–UC18)",labelloc=t,fontsize=17,fontcolor="#174b3a"];
+  node [fontname="DejaVu Sans",fontsize=11,color="#174b3a",penwidth=1.4];
+  edge [color="#63786b",arrowsize=.7,fontname="DejaVu Sans",fontsize=10];
+  adm [shape=box,style="rounded,filled",fillcolor="#f8f0df",label="Administrador(a)\ndo SISTID"];
+  usr [shape=box,style="rounded,filled",fillcolor="#eaf4ed",label="Usuário\nautenticado"];
+  subgraph cluster_mod1 {
+    label="Módulo 1 — Controle de acesso";fontsize=12;style="rounded,dashed";color="#b9cfc1";
+    uc16 [shape=ellipse,style=filled,fillcolor="#e8f2ec",label="UC16 • Vincular/revogar\nperfis especializados"];
+    uc17 [shape=ellipse,style=filled,fillcolor="#e8f2ec",label="UC17 • Consultar\ncatálogo de módulos"];
+    uc18 [shape=ellipse,style=filled,fillcolor="#e8f2ec",label="UC18 • Acessar módulo\nautorizado"];
+    uc13 [shape=ellipse,style=filled,fillcolor="#fff5e3",label="UC13 • Registro\nde segurança"];
+  }
+  mod [shape=box,style="rounded,filled",fillcolor="#f2f6f4",label="Interfaces das equipes\nMódulos 2 a 8\n(integração pendente)"];
+  adm -> uc16 [arrowhead=none];
+  usr -> uc17 [arrowhead=none];
+  usr -> uc18 [arrowhead=none];
+  uc16 -> uc13 [style=dashed,label="«include»"];
+  uc18 -> mod [label="se autorizado e\nintegrado"];
+  {rank=same;adm;usr;}
+}

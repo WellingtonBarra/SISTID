@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SISTID — Visão geral. Protótipo acadêmico.">
+    <title>SISTID | Visão geral</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/identidade-sistid.css?v=modulo-botoes-v10">
+    <link rel="stylesheet" href="../css/tema-sistid.css?v=refinamento-v12">
+    <script src="../js/theme.js"></script>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#0b1731">
+<script>if(new URLSearchParams(location.search).get('sistid')==='1')document.documentElement.classList.add('sistid-embedded');</script>
+<link rel="stylesheet" href="../../shared/embed.css">
+<script src="../../shared/embed.js" defer></script>
+</head>
+<body data-page="dashboard">
+    <div id="app-root"></div>
+    <template id="page-template">
+        <section class="page-head">
+            <div><div class="eyebrow">Painel de governança</div><h1>Visão geral</h1><p>Um espaço para organizar instituições, comunidades, usuários e permissões com transparência e respeito à diversidade intercultural.</p></div>
+            <button class="btn btn-primary" id="dashboardAddInstitution" type="button">＋ Novo cadastro</button>
+        </section>
+        <div class="notice"><b>Protótipo para apresentação:</b> os dados exibidos são fictícios e servem para demonstrar a navegação. Este ambiente não possui autenticação real nem servidor.</div>
+        <section class="cards" aria-label="Resumo do sistema">
+            <div class="stat"><div class="stat-top"><span>Instituições cadastradas</span><div class="stat-icon">▤</div></div><div class="stat-number" id="statInstitutions">0</div><div class="stat-note"><b>Base organizacional</b> do programa</div></div>
+            <div class="stat"><div class="stat-top"><span>Comunidades registradas</span><div class="stat-icon">⌂</div></div><div class="stat-number" id="statCommunities">0</div><div class="stat-note"><b>Dados demonstrativos</b></div></div>
+            <div class="stat"><div class="stat-top"><span>Usuários ativos</span><div class="stat-icon">♙</div></div><div class="stat-number" id="statActiveUsers">0</div><div class="stat-note">Contas em situação <b>ativa</b></div></div>
+            <div class="stat"><div class="stat-top"><span>Perfis de acesso</span><div class="stat-icon">▣</div></div><div class="stat-number" id="statRoles">0</div><div class="stat-note">Permissões a <b>validar</b></div></div>
+        </section>
+        <div class="grid-main">
+            <section class="panel"><div class="panel-head"><div><h2>Cadastros recentes</h2><p>Registros para demonstração</p></div><a class="btn" href="institutions.html">Ver instituições ↗</a></div><div class="panel-body"><div class="list" id="recentRecords"></div></div></section>
+            <section class="panel"><div class="panel-head"><div><h2>Atividade recente</h2><p>Rastreabilidade administrativa</p></div><a class="btn" href="audit.html">Ver tudo ↗</a></div><div class="panel-body"><div class="activity" id="recentAudit"></div></div></section>
+        </div>
+        <div class="banner"><div class="banner-icon">🌿</div><div><strong>Governança com participação e respeito</strong><p>Os campos, categorias e regras de acesso devem ser validados com as partes interessadas e os representantes comunitários.</p></div><a class="btn btn-gold" href="help.html">Conhecer o módulo</a></div>
+        <section class="module-shortcut panel"><div><h2>Cadastros sem internet</h2><p>Este navegador pode abrir as telas offline após a primeira visita. Confira o preparo do aparelho e como salvar uma cópia de segurança dos dados de campo.</p></div><a class="btn" href="offline.html">Dados offline →</a></section>
+        <section class="module-shortcut panel"><div><h2>Acesso aos módulos do SISTID</h2><p>Consulte os módulos que seu perfil pode acessar. Os módulos das outras equipes ainda não foram incorporados a este ZIP.</p></div><a class="btn btn-primary" href="modules.html">Ver módulos →</a></section>
+        <div class="footer-note">SISTID • Módulo 1 — Governança Institucional e Intercultural • Protótipo navegável</div>
+    </template>
+    <script src="../js/data.js"></script>
+    <script src="../js/roles.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/pages/dashboard.js"></script>
+    <script src="../js/offline.js"></script>
+</body>
+</html>
