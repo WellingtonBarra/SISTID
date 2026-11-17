@@ -34,3 +34,16 @@
 
 #closeSidebar{display:none}
 @media(max-width:680px){#closeSidebar{display:inline-flex;align-items:center;justify-content:center;position:absolute;right:11px;top:13px;width:36px;height:36px;background:#ffffff15;color:white;border:1px solid #ffffff25;border-radius:8px;z-index:4}#sidebar{position:fixed}}
+
+/* Lista de perfis de cada módulo: acessível também pelo cartão no alto da barra lateral. */
+#userSide{cursor:pointer;border-radius:7px;transition:background .15s}
+#userSide:hover,#userSide[aria-expanded="true"]{background:#ffffff18}
+#userSide:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
+#userSide:after{content:'expand_more';font-family:'Material Symbols Rounded';font-size:17px;color:#c3d6c9}
+#sideProfileMenu{position:relative;inset:auto;width:auto;max-width:none;margin:0 12px 12px;padding:10px;flex-shrink:0;z-index:30;box-shadow:0 8px 20px #061c1660;max-height:340px;overflow-y:auto}
+.profile-menu button[data-role-key]{display:flex;align-items:center;gap:9px;min-height:38px}
+.profile-menu button[data-role-key]>span:nth-child(2){flex:1}
+.profile-menu .mini-role-avatar{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:#e4ebdf;display:grid;place-items:center;font-size:9px;font-weight:800;color:#2f5541}
+.profile-menu button[data-role-key]>.symbol{font-size:15px;color:#258051}
+.profile-menu button:disabled{opacity:.42;cursor:not-allowed}
+.profile-menu{max-height:min(75dvh,460px);overflow-y:auto}

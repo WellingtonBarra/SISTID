@@ -1,7 +1,7 @@
 /* SISTID offline: guarda somente arquivos estáticos do protótipo.
  * Os cadastros continuam no armazenamento local do navegador (não são enviados pelo SW).
  * Alterar CACHE_VERSION quando houver mudanças no aplicativo. */
-const CACHE_VERSION = "sistid-static-v13-admin-scroll-20261117";
+const CACHE_VERSION = "sistid-static-v14-module-profile-20261117";
 const CACHE_PREFIX = "sistid-static-";
 const OFFLINE_FILES = [
   "./", "./index.html", "./manifest.webmanifest",

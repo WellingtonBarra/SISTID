@@ -22,15 +22,18 @@
     {key:"consulta", label:"Usuário(a) de consulta", module:1, description:"Consulta registros organizacionais autorizados, sem editar.", initials:"CO", permissions:[...base,"institutions:read","communities:read"]},
     {key:"m2_membro", label:"Membro da comunidade", module:2, description:"Consulta 2.1–2.7; registra ocorrências, reuniões, demandas e consultas; atualiza os próprios registros não finalizados; envia feedback e sincroniza.", initials:"MC", permissions:[...base,modulePermission(2)]},
     {key:"m2_agente", label:"Agente de campo / ambiental", module:2, description:"Consulta 2.1–2.7; cadastra áreas, unidades produtivas, equipamentos, ações e rotas; atualiza os próprios registros não finalizados e sincroniza.", initials:"AC", permissions:[...base,modulePermission(2)]},
+    {key:"m2_analista", label:"Analista FUNAI", module:2, description:"Indicadores e políticas públicas no Módulo 2.", initials:"AF", permissions:[...base,modulePermission(2)]},
     {key:"m3_gestor", label:"Gestor pedagógico", module:3, description:"Cursos, status, trilhas, turmas e relatórios de formação.", initials:"GP", permissions:[...base,modulePermission(3)]},
     {key:"m3_facilitador", label:"Facilitador", module:3, description:"Inscreve participantes, registra presença e avaliações, acompanha e conclui percursos.", initials:"FA", permissions:[...base,modulePermission(3)]},
     {key:"m3_lideranca", label:"Liderança comunitária — Formação", module:3, description:"Registra ou revoga consentimento comunitário para materiais didáticos.", initials:"LC", permissions:[...base,modulePermission(3)]},
     {key:"m3_participante", label:"Participante indígena", module:3, description:"Participa do percurso formativo e recebe notificações pertinentes.", initials:"PI", permissions:[...base,modulePermission(3)]},
     {key:"m3_certificador", label:"Pessoa que valida certificado", module:3, description:"Emite e valida certificado conforme a regra do Módulo 3.", initials:"VC", permissions:[...base,modulePermission(3)]},
+    {key:"m3_admin", label:"Administrador do SISTID — Formação", module:3, description:"Administração interna demonstrativa de Formação, sem acesso à administração global.", initials:"AS", permissions:[...base,modulePermission(3)]},
     {key:"m4_pesquisador", label:"Pesquisador", module:4, description:"Gerencia pesquisas, indicadores e bases, conforme permissões do módulo.", initials:"PE", permissions:[...base,modulePermission(4)]},
     {key:"m4_gestor_funai", label:"Gestor FUNAI — Pesquisa", module:4, description:"Consulta indicadores e valida dados comunitários conforme regras do Módulo 4.", initials:"GF", permissions:[...base,modulePermission(4)]},
     {key:"m4_lideranca", label:"Liderança comunitária — Pesquisa", module:4, description:"Participa da validação e resolução de conflitos de dados comunitários.", initials:"LC", permissions:[...base,modulePermission(4)]},
     {key:"m4_tecnico", label:"Técnico de campo — Pesquisa", module:4, description:"Coleta dados em campo e sincroniza as coletas.", initials:"TC", permissions:[...base,modulePermission(4)]},
+    {key:"m4_admin", label:"Administrador — Pesquisa e Dados", module:4, description:"Administra fontes e recursos internos do Módulo 4; não concede administração global.", initials:"AD", permissions:[...base,modulePermission(4)]},
     {key:"m6_servidor", label:"Servidor FUNAI — Contribuinte", module:6, description:"Submete conteúdo socioterritorial para curadoria.", initials:"SF", permissions:[...base,modulePermission(6)]},
     {key:"m6_comunidade", label:"Membro da comunidade — Contribuinte", module:6, description:"Contribui com relatos e conhecimentos; concede ou nega consentimento FPIC.", initials:"MC", permissions:[...base,modulePermission(6)]},
     {key:"m6_curador", label:"Curador", module:6, description:"Analisa sensibilidade, valida e aprova conteúdos antes de publicar.", initials:"CU", permissions:[...base,modulePermission(6)]},
@@ -185,7 +188,15 @@
     ...S.MODULES.slice(1).map(m => [modulePermission(m.id), `Acessar módulo ${m.id}`]),
     ...S.MODULES.slice(1).flatMap(m => S.MODULE_RIGHTS[m.id] || [])
   ];
-  S.getRoles = () => (S.db && Array.isArray(S.db.roles) ? S.db.roles : S.DEFAULT_ROLES);
+  S.getRoles = () => {
+    const saved = S.db && Array.isArray(S.db.roles) ? S.db.roles : [];
+    if (!saved.length) return S.DEFAULT_ROLES;
+    const keys = new Set(saved.map(role => role.key));
+    // Acrescenta apenas os perfis identificados nos protótipos antigos;
+    // não recria outros perfis que o administrador tenha excluído.
+    const originalProfiles = new Set(["m2_analista", "m3_admin", "m4_admin"]);
+    return [...saved, ...S.DEFAULT_ROLES.filter(role => originalProfiles.has(role.key) && !keys.has(role.key))];
+  };
   S.findRole = key => S.getRoles().find(role => role.key === key);
   S.getRoleKeys = profile => {
     const candidate = profile || S.getCurrentProfile?.() || {};
