@@ -12,7 +12,7 @@
   const baseAccounts = Object.values(S.DEMO_ACCOUNTS);
   const accountForRole = role => {
     const existing = baseAccounts.find(acc => acc.roleKey === role.key);
-    if (existing && Number(role.module) !== 1) return existing;
+    if (existing) return existing;
     const selectedModule = Number(moduleSelect.value);
     const email = `perfil.${role.key.replace(/[^a-z0-9_-]/gi, "_")}.m${selectedModule}@sistid.demo`;
     // Estas contas são criadas só em memória, nunca inseridas nos cadastros públicos.
@@ -25,7 +25,9 @@
   };
   function populateModules() {
     moduleSelect.replaceChildren();
-    S.MODULES.filter(mod => Number(mod.id) >= 2 && Number(mod.id) <= 8).forEach(mod => {
+    // O Módulo 1 disponibiliza exclusivamente o administrador nesta lista.
+    // Os perfis especializados dos Módulos 2–8 permanecem intactos.
+    S.MODULES.filter(mod => Number(mod.id) >= 1 && Number(mod.id) <= 8).forEach(mod => {
       const opt = document.createElement("option");
       opt.value = String(mod.id);
       opt.textContent = `Módulo ${mod.id} — ${mod.short}`;
@@ -35,9 +37,12 @@
   }
   function populateRoles() {
     roleSelect.replaceChildren();
-    const roles = Number(moduleSelect.value) >= 2 && Number(moduleSelect.value) <= 8
-      ? S.rolesForModule(Number(moduleSelect.value), false)
-      : [];
+    const moduleId = Number(moduleSelect.value);
+    const roles = moduleId === 1
+      ? [S.findRole("admin")].filter(Boolean)
+      : moduleId >= 2 && moduleId <= 8
+        ? S.rolesForModule(moduleId, false)
+        : [];
     roles.forEach(role => {
       const opt = document.createElement("option");
       opt.value = role.key;

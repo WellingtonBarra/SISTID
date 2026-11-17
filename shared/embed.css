@@ -95,3 +95,48 @@ html.sistid-embedded .login-screen *:not(.symbol):not(.material-symbols-rounded)
   html.sistid-embedded .page-content,
   html.sistid-embedded .content{padding:14px 12px 32px!important;}
 }
+
+/* Correção de rolagem das páginas do Módulo 1 dentro do SISTID unificado.
+   As páginas são documentos inteiros no iframe: deixar o próprio documento
+   rolar evita cortar os cartões e os blocos que vêm depois da visão geral. */
+html.sistid-embedded:has(body[data-page]),
+html.sistid-embedded:has(body[data-page]) body {
+  height:auto!important;
+  min-height:100%!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:auto;
+}
+html.sistid-embedded body[data-page] #app-root {
+  width:100%!important;
+  min-height:100vh!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+html.sistid-embedded body[data-page] #app-root>.layout {
+  display:block!important;
+  width:100%!important;
+  min-height:100vh!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+html.sistid-embedded body[data-page] #app-root>.layout>main {
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100vh!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+html.sistid-embedded body[data-page] #contentMount {
+  display:block!important;
+  height:auto!important;
+  min-height:100vh!important;
+  max-height:none!important;
+  overflow:visible!important;
+  margin:0 auto!important;
+  padding-bottom:70px!important;
+}
