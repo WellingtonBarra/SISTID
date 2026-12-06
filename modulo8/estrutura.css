@@ -1,0 +1,19 @@
+.si-shell :is(.si-menu,.si-cab) :is(.si-symbol,.material-symbols-rounded){
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 var(--si-icon-size,24px);width:var(--si-icon-size,24px);
+  height:var(--si-icon-size,24px);max-width:var(--si-icon-size,24px);
+  overflow:hidden;line-height:1;white-space:nowrap;
+  font-size:0!important;
+}
+.si-shell .si-menu :is(.si-atalho,.si-nav-item) :is(.si-symbol,.material-symbols-rounded){--si-icon-size:20px}
+.si-shell .si-menu #sistd-nav .si-chevron{margin-left:auto}
+.si-shell :is(.si-menu,.si-cab) .si-icon-fallback{display:block;flex:none;width:100%;height:100%}
+html.si-shell-google-icons .si-shell :is(.si-menu,.si-cab) :is(.si-symbol,.material-symbols-rounded){font-size:var(--si-icon-size,24px)!important;font-family:'Material Symbols Rounded'!important}
+html.si-shell-google-icons .si-shell :is(.si-menu,.si-cab) .si-icon-fallback{display:none}
+.si-shell :is(.si-btn-cab,.si-menu-fechar){flex-shrink:0}
+html:not(.si-icones-ok) .si-shell .si-cab .si-btn-cab,html:not(.si-icones-ok) .si-shell .si-menu .si-menu-fechar{width:40px;min-width:40px;padding:0}
+html:not(.si-icones-ok) .si-shell :is(.si-btn-cab,.si-menu-fechar)::after{content:none}
+html:not(.si-icones-ok) .si-shell .si-ponto{top:7px;right:7px}
+@media(max-width:800px){.si-shell .si-cab .si-btn-cab{width:36px;min-width:36px}}
+.si-shell #sistd-nav :is(.si-nav-icon,.si-chevron){font-size:0!important}
+html.si-shell-google-icons .si-shell #sistd-nav :is(.si-nav-icon,.si-chevron){font-size:20px!important}
