@@ -10,7 +10,7 @@
     {id:5, title:"Monitoramento e avaliação do programa e das políticas públicas", short:"Monitoramento", description:"Painéis, indicadores, metas, alertas e relatórios gerenciais.", status:"Integração pendente"},
     {id:6, title:"Comunicação, memória e gestão do conhecimento", short:"Comunicação", description:"Comunicados, acervo, contribuição e curadoria com controle de sensibilidade e consentimento.", status:"Integração pendente"},
     {id:7, title:"Gestão documental e repositório institucional", short:"Repositório", description:"Documentos, organização por categoria, versões, pesquisa e consulta autorizada.", status:"Integração pendente"},
-    {id:8, title:"Base territorial / laboratório de imagens territoriais indígenas", short:"Base territorial", description:"Bloco territorial externo: permissões de Técnica, Liderança, Agente e Administração; consentimento territorial próprio.", status:"Integração pendente"}
+    {id:8, title:"Base territorial / laboratório de imagens territoriais indígenas", short:"Laboratório de imagens", description:"Mapas, catálogo de imagens, comparação temporal, auditoria, uso offline e base territorial. Acesso conforme os quatro perfis do módulo.", status:"Integrado"}
   ];
   const modulePermission = n => `module:${n}`;
   const base = ["dashboard:view"];
@@ -40,10 +40,10 @@
     {key:"m6_gestor", label:"Gestor do módulo — Comunicação", module:6, description:"Publica comunicados, administra acervo e restrições e gerencia ciclo dos conteúdos.", initials:"GC", permissions:[...base,modulePermission(6)]},
     {key:"m7_gestor", label:"Gestor documental", module:7, description:"Cadastra, organiza, versiona e consulta documentos, inclusive categorias.", initials:"GD", permissions:[...base,modulePermission(7)]},
     {key:"m7_usuario", label:"Usuário — Repositório", module:7, description:"Cadastra, versiona e consulta documentos conforme o diagrama recebido.", initials:"UR", permissions:[...base,modulePermission(7)]},
-    {key:"m8_tecnica", label:"Técnica — Base territorial", module:8, description:"Acesso territorial do tipo Técnica; operações internas a definir pela equipe do Módulo 8.", initials:"TE", permissions:[...base,modulePermission(8)]},
-    {key:"m8_lideranca", label:"Liderança — Base territorial", module:8, description:"Acesso territorial do tipo Liderança; validação de consentimento é do Módulo 8.", initials:"LI", permissions:[...base,modulePermission(8)]},
-    {key:"m8_agente", label:"Agente — Base territorial", module:8, description:"Acesso territorial do tipo Agente; operações internas a definir pela equipe do Módulo 8.", initials:"AG", permissions:[...base,modulePermission(8)]},
-    {key:"m8_admin", label:"Administração — Base territorial", module:8, description:"Administração dentro do Módulo 8; não recebe privilégios administrativos globais.", initials:"AT", permissions:[...base,modulePermission(8)]}
+    {key:"m8_tecnica", label:"Equipe técnica — Laboratório de imagens", module:8, description:"Cadastra, edita e processa imagens; consulta todos os níveis de acesso.", initials:"TE", permissions:[...base,modulePermission(8)]},
+    {key:"m8_lideranca", label:"Usuário indígena autorizado — Laboratório de imagens", module:8, description:"Consulta imagens públicas e restritas à comunidade, com localização aproximada nos locais sensíveis.", initials:"LI", permissions:[...base,modulePermission(8)]},
+    {key:"m8_pesquisador", label:"Pesquisador — Laboratório de imagens", module:8, description:"Consulta imagens públicas e locais sensíveis com localização aproximada; não altera registros.", initials:"PE", permissions:[...base,modulePermission(8)]},
+    {key:"m8_admin", label:"Gestor — Laboratório de imagens", module:8, description:"Cadastra e edita registros, decide sobre alertas e consulta todos os níveis de acesso.", initials:"AT", permissions:[...base,modulePermission(8)]}
   ];
   // Catálogo granular proposto para a integração: módulos 2–8 ainda precisam
   // validar e aplicar estas permissões nos respectivos serviços/servidores.
@@ -139,8 +139,8 @@
     m7_usuario:["m7:consultar","m7:cadastrar","m7:versoes"],
     // Estas permissões do módulo 8 são sugestões operacionais: a equipe do M8 define as definitivas.
     m8_tecnica:["m8:consultar","m8:imagens","m8:metadados","m8:monitoramento","m8:cartografia"],
-    m8_lideranca:["m8:consultar","m8:consentimento"],
-    m8_agente:["m8:consultar","m8:imagens","m8:monitoramento"],
+    m8_lideranca:["m8:consultar"],
+    m8_pesquisador:["m8:consultar"],
     m8_admin:["m8:consultar","m8:imagens","m8:metadados","m8:monitoramento","m8:cartografia","m8:administrar"]
   };
   defs.forEach(role => {
@@ -207,7 +207,7 @@
     const keys = new Set(saved.map(role => role.key));
     // Acrescenta apenas os perfis identificados nos protótipos antigos;
     // não recria outros perfis que o administrador tenha excluído.
-    const originalProfiles = new Set(["m2_analista", "m3_admin", "m4_admin"]);
+    const originalProfiles = new Set(["m2_analista", "m3_admin", "m4_admin", "m8_pesquisador"]);
     return [...saved, ...S.DEFAULT_ROLES.filter(role => originalProfiles.has(role.key) && !keys.has(role.key))];
   };
   S.findRole = key => S.getRoles().find(role => role.key === key);

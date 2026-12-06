@@ -8,7 +8,7 @@
   // Para disponibilizar o mesmo destino a TODOS os aparelhos, a equipe deve
   // preencher e publicar este objeto no arquivo JS. A edição na interface
   // administrativa cria APENAS uma preferência local para testes.
-  const DEPLOYED_MODULE_URLS = {2:"../modulo2/modulo2.html", 3:"../modulo3/modulo3.html", 4:"../modulo4/modulo4.html", 5:"../modulo5/modulo5.html", 6:"../modulo6/modulo6.html", 7:"../modulo7/modulo7.html", 8:""};
+  const DEPLOYED_MODULE_URLS = {2:"../modulo2/modulo2.html", 3:"../modulo3/modulo3.html", 4:"../modulo4/modulo4.html", 5:"../modulo5/modulo5.html", 6:"../modulo6/modulo6.html", 7:"../modulo7/modulo7.html", 8:"../modulo8/modulo8.html"};
   S.getModuleRoutes = () => ({...DEPLOYED_MODULE_URLS,
     ...(S.db && S.db.moduleRoutes && typeof S.db.moduleRoutes === "object" ? S.db.moduleRoutes : {})});
   S.getModuleRoute = id => String(S.getModuleRoutes()[String(Number(id))] || "").trim();

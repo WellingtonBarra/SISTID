@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#A0191E">
+  <title>SISTID · Laboratório de Imagens Territoriais</title>
+  <link rel="stylesheet" href="./leaflet/leaflet.css">
+  <link rel="stylesheet" href="./sistid-lab.css?v=20261206z">
+  <link rel="stylesheet" href="../padrao.css">
+  <script src="./leaflet/leaflet.js"></script>
+  <script src="./sistid-lab.js?v=20261206z" defer></script>
+  <script src="../ponte.js" defer></script>
+</head>
+<body>
+  <div class="si-shell">
+  <button type="button" class="si-fundo" id="si-scrim" aria-label="Fechar menu" tabindex="-1"></button>
+  <aside class="si-menu" id="siMenu" aria-label="Menu lateral">
+    <button type="button" class="si-menu-fechar" id="navFechar" aria-label="Fechar menu"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
+    <img class="si-logo" src="../assets/logo-sistid.png" alt="SISTID, Sistema de Inteligência Socioterritorial das Terras Indígenas Desintrusadas">
+    <div class="si-perfil"><span class="si-avatar" id="si-side-avatar" aria-hidden="true">GE</span><div class="si-ident"><span class="si-nome" id="si-side-name">Gestor</span><span class="si-funcao" id="si-side-role">Laboratório de imagens</span></div></div>
+    <nav id="si-nav" class="si-nav nav" aria-label="Seções do módulo">
+      <button type="button" class="si-atalho" data-view="map"><span class="material-symbols-rounded" aria-hidden="true">map</span><span class="si-atalho-texto">Mapa</span></button>
+      <button type="button" class="si-atalho" data-view="catalog"><span class="material-symbols-rounded" aria-hidden="true">photo_library</span><span class="si-atalho-texto">Catálogo de imagens</span></button>
+      <button type="button" class="si-atalho" data-view="compare"><span class="material-symbols-rounded" aria-hidden="true">compare</span><span class="si-atalho-texto">Comparação temporal</span></button>
+      <button type="button" class="si-atalho" data-view="thematic"><span class="material-symbols-rounded" aria-hidden="true">layers</span><span class="si-atalho-texto">Mapas temáticos</span></button>
+      <button type="button" class="si-atalho" data-view="audit"><span class="material-symbols-rounded" aria-hidden="true">fact_check</span><span class="si-atalho-texto">Auditoria</span></button>
+      <button type="button" class="si-atalho" data-view="sync"><span class="material-symbols-rounded" aria-hidden="true">cloud_off</span><span class="si-atalho-texto">Uso offline</span></button>
+      <div class="si-grupo">
+        <button type="button" class="si-atalho nav-sub-btn" id="btToggle" aria-expanded="true" aria-controls="btSub"><span class="material-symbols-rounded" aria-hidden="true">landscape</span><span class="si-atalho-texto">Base territorial</span><span class="material-symbols-rounded si-seta" id="btSeta" aria-hidden="true">expand_more</span></button>
+        <div class="si-sub nav-sub" id="btSub" role="group" aria-label="Base territorial">
+          <button type="button" class="si-atalho" data-view="bt-territories"><span class="material-symbols-rounded" aria-hidden="true">terrain</span><span class="si-atalho-texto">Terras</span></button>
+          <button type="button" class="si-atalho" data-view="bt-communities"><span class="material-symbols-rounded" aria-hidden="true">groups</span><span class="si-atalho-texto">Comunidades</span></button>
+          <button type="button" class="si-atalho" data-view="bt-alerts"><span class="material-symbols-rounded" aria-hidden="true">warning</span><span class="si-atalho-texto">Alertas</span></button>
+        </div>
+      </div>
+    </nav>
+    <div class="si-inferior"><button type="button" class="si-atalho si-sair" id="si-logout" data-action="logout"><span class="material-symbols-rounded" aria-hidden="true">logout</span><span class="si-atalho-texto">Sair da conta</span></button></div>
+  </aside>
+  <div class="si-area">
+    <header class="si-cab">
+      <div class="si-cab-esq">
+        <button type="button" class="si-btn-cab si-abrir" id="navAbrir" aria-label="Abrir menu" aria-controls="siMenu" aria-expanded="false"><span class="material-symbols-rounded" aria-hidden="true">menu</span></button>
+        <p class="si-local"><span class="si-local-mod">Laboratório de imagens</span><span class="si-local-sep" id="locSep" aria-hidden="true">·</span><span class="si-local-pag" id="locPag">Mapa</span></p>
+      </div>
+      <div class="si-cab-acoes">
+        <button type="button" class="si-btn-cab si-sino" id="bellBtn" aria-label="Alertas territoriais abertos"><span class="material-symbols-rounded" aria-hidden="true">notifications</span><i class="si-ponto" id="bellDot" hidden></i></button>
+        <div class="si-perfil-cab">
+          <span class="si-avatar si-avatar-cab" id="si-avatar" aria-hidden="true">GE</span>
+          <div class="si-ident si-ident-cab"><span class="si-nome" id="si-name">Gestor</span><span class="si-funcao" id="si-role">Perfil de acesso</span></div>
+          <button type="button" class="si-btn-cab" id="si-profile-button" aria-haspopup="menu" aria-expanded="false" aria-controls="si-profile-menu" aria-label="Trocar perfil de acesso"><span class="material-symbols-rounded" aria-hidden="true">more_vert</span></button>
+          <div class="si-lista-perfil" id="si-profile-menu" role="menu" aria-label="Selecionar perfil" hidden><div class="si-lt">Selecionar perfil</div><div id="si-profile-options"></div></div>
+        </div>
+      </div>
+    </header>
+    <div class="si-conteudo" id="pageScroll">
+      <div class="si-conteudo-in">
+        <main id="pageContent" aria-live="polite"></main>
+        <p class="si-fonte">Plano de fundo: Esri World Imagery e OpenStreetMap (carregados da internet). Referências de interface: TerraBrasilis e Catálogo de Imagens do INPE, MapBiomas, Funai. Nomes, povos, coordenadas e cenas deste protótipo são fictícios.</p>
+      </div>
+    </div>
+  </div>
+  </div>
+  <select id="profileSelect" class="si-oculto" aria-hidden="true" tabindex="-1"></select>
+  <span id="connText" class="si-oculto"></span><span id="connectionStatus" class="si-oculto"></span>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="mb" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal-topo"><div><p class="eb" id="modalEyebrow"></p><h2 id="modalTitle"></h2></div><button class="modal-x" id="modalClose" type="button"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>Voltar</button></div>
+      <p class="intro" id="modalIntro"></p>
+      <form id="dynamicForm" novalidate><div id="modalFields"></div><div class="mfoot"><button type="button" class="b2" id="cancelModal">Cancelar</button><button type="submit" class="b" id="modalSubmit">Salvar</button></div></form>
+      <div class="m-descartar" id="modalDescartar" hidden><p><b>Descartar as alterações?</b> O que você preencheu será perdido.</p><div class="row"><button type="button" class="b" id="modalContinuar">Continuar editando</button><button type="button" class="b2" id="modalDescartarBtn">Descartar</button></div></div>
+    </section>
+  </div>
+</body>
+</html>
