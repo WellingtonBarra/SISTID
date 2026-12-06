@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="SISTID — Visão geral. Protótipo acadêmico." name="description"/>
+<title>SISTID | Visão geral</title>
+<link href="../css/styles.css" rel="stylesheet"/>
+<script src="../js/theme.js"></script>
+<link href="../manifest.webmanifest" rel="manifest"/>
+<meta content="#A0191E" name="theme-color"/>
+<script>if(new URLSearchParams(location.search).get('sistid')==='1')document.documentElement.classList.add('sistid-embedded');</script>
+<script>if(new URLSearchParams(location.search).get('sistid')==='1'){const l=document.createElement('link');l.rel='stylesheet';l.href='../../shared/embed.css?v=admin-scroll-20261117';document.head.append(l);const s=document.createElement('script');s.src='../../shared/embed.js';s.async=false;s.defer=true;document.head.append(s);}</script>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=swap" rel="stylesheet"/>
+<link href="../css/estrutura.css" rel="stylesheet"/>
+<link href="../css/recomposicao.css" rel="stylesheet"/><link rel="stylesheet" href="../../padrao.css"><script src="../../inicio.js"></script></head>
+<body data-page="dashboard">
+<div id="app-root"></div>
+<template id="page-template">
+<section class="page-head">
+<div><h1>Visão geral</h1><div class="page-context">Painel de governança</div><p>Organize instituições, comunidades, usuários e permissões com transparência e respeito à diversidade intercultural.</p></div>
+<button class="btn btn-primary" id="dashboardAddInstitution" type="button"><span aria-hidden="true" class="si-symbol">add</span> Ir aos cadastros de instituições</button>
+</section>
+
+<section aria-label="Resumo do sistema" class="metric-layout">
+
+
+
+
+<section class="metric-group"><h2>Base organizacional</h2><div class="metric-pair"><div class="metric-item" data-catalogo="001"><div class="stat-top"><span>Instituições cadastradas</span><div class="stat-icon"><span aria-hidden="true" class="si-symbol">account_balance</span></div></div><div class="stat-number" id="statInstitutions">0</div><div class="stat-note"><b>Base organizacional</b> do programa</div></div><div class="metric-item" data-catalogo="001"><div class="stat-top"><span>Comunidades registradas</span><div class="stat-icon"><span aria-hidden="true" class="si-symbol">groups</span></div></div><div class="stat-number" id="statCommunities">0</div><div class="stat-note"><b>Dados demonstrativos</b></div></div></div></section><section class="metric-group metric-accent"><h2>Gestão de acesso</h2><div class="metric-pair"><div class="metric-item" data-catalogo="001"><div class="stat-top"><span>Usuários ativos</span><div class="stat-icon"><span aria-hidden="true" class="si-symbol">person</span></div></div><div class="stat-number" id="statActiveUsers">0</div><div class="stat-note">Contas em situação <b>ativa</b></div></div><div class="metric-item" data-catalogo="001"><div class="stat-top"><span>Perfis de acesso</span><div class="stat-icon"><span aria-hidden="true" class="si-symbol">admin_panel_settings</span></div></div><div class="stat-number" id="statRoles">0</div><div class="stat-note">Permissões a <b>validar</b></div></div></div></section></section><div class="notice"><b>Protótipo para apresentação:</b> os dados exibidos são fictícios e servem para demonstrar a navegação. Este ambiente não possui autenticação real nem servidor.</div>
+<div class="dashboard-detail">
+<section class="panel"><div class="panel-head"><div><h2>Cadastros recentes</h2><p>Registros para demonstração</p></div><a class="btn" href="institutions.html">Ver instituições <span aria-hidden="true" class="si-symbol">arrow_outward</span></a></div><div class="panel-body"><div class="list" id="recentRecords"></div></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Atividade recente</h2><p>Rastreabilidade administrativa</p></div><a class="btn" href="audit.html">Ver tudo <span aria-hidden="true" class="si-symbol">arrow_outward</span></a></div><div class="panel-body"><div class="activity" id="recentAudit"></div></div></section>
+</div>
+<div class="banner"><div class="banner-icon"><span aria-hidden="true" class="si-symbol">eco</span></div><div><strong>Governança com participação e respeito</strong><p>Os campos, categorias e regras de acesso devem ser validados com as partes interessadas e os representantes comunitários.</p></div><a class="btn btn-gold" href="help.html">Conhecer o módulo</a></div>
+<section class="module-shortcut panel module-feature"><div><h2>Cadastros sem internet</h2><p>Este navegador pode abrir as telas offline após a primeira visita. Confira o preparo do aparelho e como salvar uma cópia de segurança dos dados de campo.</p></div><a class="btn" href="offline.html">Dados offline <span aria-hidden="true" class="si-symbol">arrow_forward</span></a></section>
+<section class="module-shortcut panel"><div><h2>Acesso aos módulos do SISTID</h2><p>Consulte os módulos que seu perfil pode acessar. Os módulos das outras equipes ainda não foram incorporados a este ZIP.</p></div><a class="btn btn-primary" href="modules.html">Ver módulos <span aria-hidden="true" class="si-symbol">arrow_forward</span></a></section>
+<div class="footer-note">SISTID • Módulo 1 — Governança Institucional e Intercultural • Protótipo navegável</div>
+</template>
+<script src="../js/data.js"></script>
+<script src="../js/roles.js"></script>
+<script src="../js/utils.js"></script><script src="../../perfis.js"></script><script src="../../contas.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/app.js"></script><script src="../js/structure-data.js"></script><script src="../js/estrutura.js"></script>
+<script src="../js/pages/dashboard.js"></script>
+<script src="../js/offline.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../../ponte.js"></script></body>
+</html>

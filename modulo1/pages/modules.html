@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="SISTID — catálogo de módulos integráveis." name="description"/><title>SISTID | Módulos</title><link href="../css/styles.css" rel="stylesheet"/>
+<script src="../js/theme.js"></script>
+<link href="../manifest.webmanifest" rel="manifest"/>
+<meta content="#A0191E" name="theme-color"/><script>if(new URLSearchParams(location.search).get('sistid')==='1')document.documentElement.classList.add('sistid-embedded');</script>
+<script>if(new URLSearchParams(location.search).get('sistid')==='1'){const l=document.createElement('link');l.rel='stylesheet';l.href='../../shared/embed.css?v=admin-scroll-20261117';document.head.append(l);const s=document.createElement('script');s.src='../../shared/embed.js';s.async=false;s.defer=true;document.head.append(s);}</script>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=swap" rel="stylesheet"/>
+<link href="../css/estrutura.css" rel="stylesheet"/>
+<link href="../css/recomposicao.css" rel="stylesheet"/><link rel="stylesheet" href="../../padrao.css"><script src="../../inicio.js"></script></head>
+<body data-page="modules"><div id="app-root"></div>
+<template id="page-template">
+<section class="page-head"><div><h1>Módulos do sistema</h1><div class="page-context">Integração do SISTID</div><p>Um único login, permissões por módulo e entrada controlada. As equipes responsáveis ainda precisam conectar suas interfaces.</p></div></section>
+
+
+<div class="notice"><b>Redirecionamento por perfil:</b> após o login, quem tem apenas um módulo atribuído é direcionado para ele, se o endereço estiver configurado. Se o perfil tem acesso a vários módulos, esta página permite escolher. Os endereços dos módulos dos colegas devem ser fornecidos por suas respectivas equipes.</div><h2 class="section-title">Catálogo de módulos</h2><div class="module-directory" id="modulesGrid"></div><section class="panel route-panel hidden" id="moduleRoutesPanel">
+<div class="panel-head"><div><h2>Configurar os destinos dos módulos</h2><p>Somente perfis com permissão de administrar acessos. Cole o endereço que cada equipe disponibilizar; sem endereço, o módulo permanece pendente. Os links salvos aqui só valem neste navegador. Para publicar para todos, atualize js/module-routing.js.</p></div><span class="tag tag-gold">Integração</span></div>
+<form class="module-routes-form" id="moduleRoutesForm">
+<div class="route-fields" id="moduleRoutesFields"></div>
+<div class="route-form-actions"><button class="btn btn-primary" type="submit">Salvar destinos</button><button class="btn" id="resetModuleRoutes" type="button">Restaurar destinos publicados</button><span class="subtext">Aceita HTTPS ou caminhos relativos ao projeto. Não envie senhas ou tokens pelas URLs.</span></div>
+</form>
+</section>
+<section class="panel module-brief"><h2>Como a integração deverá funcionar</h2><p>O Módulo 1 identifica o usuário e as atribuições autorizadas. O servidor valida cada acesso. Os demais módulos aplicam suas regras internas e mantêm seus próprios dados. A base de comunidades e sua validação cadastral pertencem ao Módulo 1; consentimento territorial específico permanece no Módulo 8.</p></section>
+</template>
+<script src="../js/data.js"></script><script src="../js/roles.js"></script><script src="../js/utils.js"></script><script src="../js/module-routing.js"></script><script src="../../perfis.js"></script><script src="../../contas.js"></script><script src="../js/layout.js"></script><script src="../js/app.js"></script><script src="../js/structure-data.js"></script><script src="../js/estrutura.js"></script><script src="../js/pages/modules.js"></script>
+<script src="../js/offline.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../../ponte.js"></script></body></html>

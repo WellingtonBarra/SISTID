@@ -1,0 +1,1 @@
+(()=>{if(parent===window)return;const q=new URLSearchParams(location.search),n=Number(location.pathname.match(/\/modulo(\d+)\//)?.[1]),r=q.get('role');if(!r)return;try{if(n===2)localStorage.setItem('sistid_m2_session_demo',JSON.stringify(r));if(n===5)localStorage.setItem('sistid-perfil',r);if(n===6)localStorage.setItem('sistid_m6_role',r);}catch{}})();

@@ -1,0 +1,177 @@
+/* Recomposição interna — Kit IA 3.4. A matriz institucional não é modificada. */
+#contentMount{container-type:inline-size;max-width:none;gap:24px;align-content:start}
+#contentMount .page-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px 24px}
+#contentMount .page-head>div:first-child{min-width:0;display:grid;gap:8px}
+#contentMount .page-head h1{font-size:36px;line-height:1.15;letter-spacing:-.6px;font-weight:600}
+#contentMount .page-head p{margin:0;max-width:76ch;font-size:14px;line-height:1.5}
+.page-context{font-size:16px;font-weight:500;color:var(--ink);line-height:1.4}
+#contentMount .page-head>.btn{margin-top:2px;white-space:normal}
+#contentMount .page-tools{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;padding:0;border:0}
+#contentMount .page-tools .connection{font-size:12px}
+#contentMount .panel,#contentMount .metric-group,#contentMount .help-row{padding:20px;border-radius:7px;box-shadow:none;background:var(--surface)}
+#contentMount .panel-head{margin-bottom:16px;align-items:flex-start}
+#contentMount .panel-head h2,#contentMount h2.section-title{font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-.25px}
+#contentMount .panel-head p{margin-top:4px}
+#contentMount .notice,#contentMount .banner{font-size:14px;line-height:1.5;padding:20px;align-items:flex-start}
+#contentMount .notice{background:var(--surface);border-color:var(--line);color:var(--muted)}
+#contentMount .notice b{color:var(--ink);font-weight:500}
+#contentMount .banner{background:#FCE6B8;border-color:#E5CB94}
+#contentMount .banner strong{font-size:17px;font-weight:500}
+#contentMount .banner p{margin-top:6px;color:#534A3C}
+#contentMount .banner-icon{background:transparent;color:#A0191E;width:28px;height:28px}
+#contentMount .banner-icon .si-symbol{font-size:24px}
+/* Síntese editorial: quatro totais independentes, sem eixo ou soma artificiais. */
+.metric-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.metric-group{border:1px solid var(--line);display:grid;gap:24px;min-width:0}
+.metric-group h2{font-size:22px;font-weight:500;line-height:1.3}
+.metric-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.metric-item{display:grid;gap:8px;min-width:0;align-content:start;grid-template-rows:auto auto 1fr}
+.metric-item+ .metric-item{border-left:1px solid var(--line);padding-left:16px}
+.metric-item .stat-top{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;flex-direction:column-reverse}
+.metric-item .stat-top>span{font-size:14px;font-weight:500;line-height:1.4}
+.metric-item .stat-icon{width:28px;height:28px;background:transparent;border-radius:0;justify-content:start}
+.metric-item .stat-icon .si-symbol{font-size:24px}
+.metric-item .stat-number{font-size:40px;font-weight:500;line-height:1.1}
+.metric-item .stat-note{font-size:12px;line-height:1.5}
+#contentMount .metric-accent{background:#A0191E;border-color:#A0191E;color:#FAF0E1}
+.metric-accent h2,.metric-accent .stat-number,.metric-accent .stat-icon,.metric-accent .stat-note{color:#FAF0E1}
+.metric-accent .metric-item+ .metric-item{border-color:#D9A3A5}
+.metric-accent .stat-icon .si-symbol{color:#FAAA28}
+.dashboard-detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.dashboard-detail .panel-head .btn,.module-shortcut .btn{border:0;padding:8px 0;min-height:44px;justify-content:flex-start}
+.dashboard-detail .list,.dashboard-detail .activity{gap:0}
+.dashboard-detail .list-row,.dashboard-detail .activity-item{padding:14px 0;gap:12px;align-items:flex-start}
+.dashboard-detail .list-icon,.dashboard-detail .activity-icon{width:36px;height:36px;background:var(--subtle)}
+.dashboard-detail .list-text strong,.dashboard-detail .activity-item b{font-size:14px;font-weight:500}
+.dashboard-detail .list-text small,.dashboard-detail .activity-item small{margin-top:4px}
+.module-feature{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:20px}
+/* Registros: filtros incorporados ao quadro, com rótulos persistentes e tabela localizada. */
+.records-panel{display:grid;gap:16px;min-width:0}
+#contentMount .records-panel .panel-head{margin:0}
+.records-panel .toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr) auto;align-items:end;gap:12px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filter-field{display:grid;gap:6px;min-width:0;flex:1 1 180px}
+.filter-field label{font-size:14px;font-weight:500}
+.records-panel .toolbar:has(>#exportAuditButton){grid-template-columns:minmax(0,1fr) auto}
+.records-panel .table-wrap{border:1px solid var(--line);border-radius:7px;overflow:auto}
+.records-panel .data-table th{background:var(--subtle);font-size:12px;font-weight:500;padding:14px 12px;white-space:nowrap}
+.records-panel .data-table td{padding:16px 12px;font-size:14px;line-height:1.5}
+.records-panel .data-table tr:hover td{background:var(--bg)}
+.records-panel .data-table .actions{align-items:center;gap:6px}
+.records-panel .data-table .btn-small,.records-panel .data-table .icon-btn{min-height:44px;min-width:44px;font-size:12px}
+.records-panel .empty{padding:20px}
+/* Perfis: ficha de identificação à esquerda, permissões agrupadas à direita. */
+.access-filter-panel{display:grid;gap:16px}
+.access-filter-panel .access-toolbar{align-items:end;gap:12px}
+.access-filter-panel .access-toolbar .subtext{padding:12px 0;flex:0 1 auto}
+.role-directory{display:grid;gap:16px;min-width:0}
+#contentMount .access-role-card{display:grid;grid-template-columns:minmax(210px,.68fr) minmax(0,1.32fr);gap:20px;align-items:start}
+.role-summary{display:grid;gap:16px;min-width:0}
+.role-card-title h3{font-size:20px;line-height:1.3;color:var(--red);font-weight:500}
+.role-summary .role-card-head{align-items:flex-start}
+.role-summary .access-role-description{margin:0}
+.role-summary .access-role-progress{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:12px;gap:8px}
+.role-summary .access-role-progress>span:first-child{font-size:14px;font-weight:500;color:var(--ink)}
+.role-detail{display:grid;gap:12px;border-left:1px solid var(--line);padding-left:20px;min-width:0}
+.role-detail .permission-section-label{font-size:16px;font-weight:500;color:var(--ink)}
+.role-detail .permission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.role-detail .permission{padding:10px 0;min-height:48px;align-items:center}
+.role-detail .permission>span{font-size:14px;line-height:1.4}
+.role-detail .role-permission-note{font-size:12px}
+.access-role-card .role-card-actions{grid-column:1/-1;display:flex;justify-content:flex-end;padding-top:16px}
+.access-role-card .role-card-actions .btn{background:transparent;border-color:var(--red)}
+/* Diretório: módulos como linhas de informação, não cartões uniformes altos. */
+.module-directory{display:grid;gap:16px}
+#contentMount .module-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+.module-identity,.module-meta{display:grid;gap:12px;min-width:0}
+.module-card .module-top{justify-content:flex-start;gap:12px}
+.module-card .module-no{font-size:24px;font-weight:500;width:48px;height:48px;background:#FCE6B8;color:#A0191E}
+.module-card .module-identity h2{font-size:24px;line-height:1.3}
+.module-card .module-meta{border-left:1px solid var(--line);padding-left:20px;align-content:start}
+.module-card .module-roles{padding:0;border:0;font-size:14px}
+.module-card .module-bottom{align-items:flex-start;flex-direction:column;gap:8px;margin:0}
+.module-card .module-bottom .btn{align-self:flex-start}
+.module-card .module-bottom .btn-disabled{min-height:44px}
+.route-fields{gap:16px 20px}
+.route-field{padding:12px 0;border-top:1px solid var(--line)}
+.route-field label{flex-direction:column;align-items:flex-start;gap:4px}
+/* Dados locais: destaque para a ação efetiva e instruções como apoio. */
+.offline-workspace{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start}
+#contentMount .offline-backup{gap:16px}
+.offline-backup .offline-numbers{border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:16px;gap:16px}
+.offline-backup .offline-numbers>div{border:0;padding:0;min-width:0}
+.offline-backup .offline-numbers>div+div{border-left:1px solid var(--line);border-radius:0;padding-left:16px}
+.offline-backup .offline-numbers strong{font-size:40px;line-height:1.15;font-weight:500}
+.offline-backup .offline-numbers small{display:block;margin-top:6px;font-size:14px}
+.offline-backup .offline-buttons{margin:0}
+#contentMount .offline-preparation{background:#FCE6B8;border-color:#E5CB94;color:#1E1E1E}
+.offline-preparation h2,.offline-preparation p{color:#1E1E1E}
+.offline-preparation .offline-icon{background:transparent;color:#A0191E}
+.offline-preparation .offline-hint{background:#FAF0E1;color:#534A3C}
+.offline-steps{gap:12px;line-height:1.5}
+/* Ajuda: documentação em linhas legíveis, ação contextual preservada. */
+.help-directory{display:grid;gap:12px}
+#contentMount .help-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.help-row .big{grid-row:1/3;background:var(--subtle)}
+.help-row h3{font-size:18px;font-weight:500;color:var(--ink);grid-column:2;align-self:center}
+.help-row p{grid-column:2;margin:0}
+.help-row .btn{grid-column:3;grid-row:1/3;align-self:center;border:0;min-height:44px;white-space:nowrap}
+#contentMount .help-offline-feature{background:#A0191E;border-color:#A0191E;color:#FAF0E1}
+#contentMount .help-offline-feature p,#contentMount .help-offline-feature .banner-icon{color:#FAF0E1}
+.help-offline-feature .btn{background:#FAF0E1;color:#A0191E;border-color:#FAF0E1}
+/* Autenticação: contexto institucional à esquerda e formulário à direita. */
+.login-screen{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);min-height:100dvh}
+.login-panel{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:48px clamp(24px,6vw,96px);gap:32px;min-width:0}
+.auth-brand{width:min(225px,100%)}.auth-brand img{display:block;width:100%;height:auto}
+.login-card{max-width:580px;width:100%;padding:0;border:0;background:transparent}
+.login-card h2{font-size:36px;letter-spacing:-.6px;line-height:1.15;font-weight:600;margin:8px 0 12px}
+.login-card .login-intro{font-size:14px;max-width:55ch;margin-bottom:24px}
+.login-card #loginForm{position:relative;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:7px}
+.login-card .login-field{margin-bottom:16px}
+.login-card .login-link{text-align:left;padding:12px 0;width:auto;min-height:44px}
+.login-card .login-disclaimer{border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.login-showcase{justify-content:center;padding:48px clamp(24px,4vw,64px);gap:32px}
+.login-showcase h1{font-size:36px;line-height:1.15;margin:20px 0 12px;letter-spacing:-.5px}
+.login-showcase .demo-pill,.login-showcase .showcase-offline{border:0;padding:0;font-size:12px;line-height:1.5}
+.login-showcase .showcase-offline{display:block;margin-top:6px}
+.login-feature{align-items:flex-start;margin-top:24px}
+.login-feature .feature-icon{width:36px;height:36px;background:#FAAA28}
+.showcase-foot{margin-top:12px;color:#FAF0E1}
+.login-screen.registering{grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr)}
+.registering .login-panel{justify-content:flex-start;padding:32px clamp(20px,4vw,56px)}
+.registering .login-card{max-width:880px}
+.registering .login-showcase{justify-content:flex-start;padding-top:96px}
+.register-section.auth-group{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:7px;margin:0 0 16px}
+.auth-group .register-section-title{align-items:flex-start;gap:12px;margin-bottom:20px}
+.auth-group .register-section-title h3{font-size:20px;color:var(--red);font-weight:500}
+.auth-group .register-fields .login-field{margin:0}
+.registration-progress{gap:8px;margin:16px 0 24px}
+.register-note{padding:16px;border-radius:7px}
+.module-choice-grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.module-option,.profile-option{min-height:44px;border-radius:7px;text-align:left}
+html[data-theme=dark] .auth-brand{background:#FDF8F2;padding:12px;border-radius:7px}
+/* Responsividade orientada pela largura do conteúdo, sem alterar breakpoints institucionais. */
+@container (max-width:840px){.dashboard-detail,.offline-workspace{grid-template-columns:1fr}.role-detail .permission-list{grid-template-columns:1fr}.records-panel .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.records-panel .toolbar>#exportButton{justify-self:start}.records-panel .toolbar .search{grid-column:1/-1}}
+@container (max-width:620px){#contentMount .page-head{grid-template-columns:1fr}#contentMount .page-head h1{font-size:30px}#contentMount .page-head>.btn{justify-self:start;width:auto;margin:0}#contentMount .page-tools{grid-column:1;justify-content:space-between}.metric-layout{grid-template-columns:1fr}.metric-group{gap:16px}.metric-item .stat-number{font-size:36px}.records-panel .toolbar,.records-panel .toolbar:has(>#exportAuditButton){grid-template-columns:1fr}.records-panel .toolbar>.btn{justify-self:start}#contentMount .access-role-card,#contentMount .module-card{grid-template-columns:1fr;gap:16px}.role-detail,.module-card .module-meta{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.role-detail .permission-list{grid-template-columns:1fr}.access-filter-panel .access-toolbar .subtext{padding:0}.help-row .btn{grid-column:2;grid-row:auto;justify-self:start;padding-left:0}#contentMount .help-row{grid-template-columns:36px minmax(0,1fr)}.help-row .big{width:36px;height:36px}.dashboard-detail .panel-head .btn{justify-self:start}.offline-backup .offline-buttons{flex-direction:column;align-items:stretch}}
+@media(max-width:1050px){.login-screen.registering{grid-template-columns:1fr}.registering .login-showcase{padding-top:32px}.registering .login-panel{padding:32px 24px}}
+@media(max-width:800px){.login-screen{grid-template-columns:1fr}.login-panel{padding:48px 20px 24px;gap:24px}.login-card{max-width:100%}.login-showcase{padding:28px 20px;gap:20px}.login-showcase h1,.login-card h2{font-size:28px}.auth-brand{width:180px}.login-card #loginForm{padding:20px}.login-screen.registering .login-panel{padding:48px 20px 20px}.login-screen.registering .login-card{max-width:100%}}
+@media(max-width:420px){.login-panel,.login-screen.registering .login-panel{padding-left:13px;padding-right:13px}.login-card #loginForm,.register-section.auth-group{padding:16px}.module-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.role-detail .permission-control{display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto}
+.permission-button,.status-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;min-width:98px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--muted);line-height:1.2;font-family:inherit;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.permission-button svg,.status-action svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.permission-button.is-enabled,.status-action.is-primary{background:#FCE6B8;border-color:#A0191E;color:#A0191E}
+.permission-button:hover,.status-action:hover{border-color:#A0191E;background:#FAF0E1;color:#A0191E}
+.permission-button:focus-visible,.status-action:focus-visible{outline:2px solid #A0191E;outline-offset:3px}
+.status-action{min-width:0;min-height:36px}
+.status-action.is-primary{background:#A0191E;color:#FAF0E1}
+.status-action.is-primary:hover{background:#801419;color:#FAF0E1}
+.status-action.is-refuse{border-color:#A0191E;color:#A0191E;background:transparent}
+@media(max-width:420px){.permission-button{min-width:84px;padding:6px 8px}.role-detail .permission{gap:8px}.role-detail .permission>span{overflow-wrap:anywhere}}
+.permission-percent{font-size:12px;color:var(--muted)}
+.role-detail .permission-list{grid-template-columns:1fr}
+@container(min-width:1100px){.role-detail .permission-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#contentMount .metric-accent .stat-icon,#contentMount .metric-accent .stat-number,#contentMount .metric-accent h2{color:#FAF0E1}
+#contentMount .module-shortcut .btn-primary{padding:10px 18px;border:1px solid #A0191E}
+#loginForm .quick-demo-anchor{top:16px;right:16px}
+#loginForm .eyebrow{padding-right:48px}
+#loginForm .quick-demo-panel{max-width:calc(100vw - 56px)}
+@media(max-width:420px){#contentMount .page-tools{flex-wrap:wrap}.login-card .login-intro{padding-right:0}.registration-progress span{font-size:12px;align-items:flex-start}.module-choice-grid{grid-template-columns:1fr}}

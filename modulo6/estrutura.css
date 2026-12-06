@@ -1,0 +1,80 @@
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+#sistid-shell,#sistid-shell *{box-sizing:border-box}
+#sistid-shell{display:flex;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;background:#FAF0E1;color:#1E1E1E;font:400 14px/1.5 'Google Sans',Arial,sans-serif;zoom:1;transform:none}
+#sistid-shell [hidden]{display:none!important}
+#sistid-header{height:75px;flex:0 0 75px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:#FDF8F2;border:0;border-bottom:1px solid #DFD4C5;position:relative;z-index:20;color:#1E1E1E;min-width:0}
+#sistid-sidebar button,#sistid-header button{font:inherit;cursor:pointer;margin:0;box-shadow:none;text-transform:none;letter-spacing:normal}
+#sistid-sidebar button:focus-visible,#sistid-header button:focus-visible{outline:2px solid #D58D1C;outline-offset:2px}
+#sistid-shell .si-symbol{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;font-size:20px;line-height:1;font-feature-settings:'liga';-webkit-font-smoothing:antialiased;white-space:nowrap;display:inline-block;flex-shrink:0;text-transform:none;letter-spacing:normal;overflow:hidden}
+#sistid-sidebar{flex:0 0 258px;width:258px;min-width:258px;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:24px 16px 16px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;scrollbar-gutter:auto;overscroll-behavior:contain;background:#A0191E;color:#FAF0E1;border:0;position:relative;z-index:220}
+#sistid-sidebar .si-brand{display:flex;flex-direction:column;flex-shrink:0;min-width:0;margin-bottom:32px}
+#sistid-sidebar .si-logo{display:block;width:100%;max-width:226px;height:auto;flex-shrink:0}
+#sistid-sidebar .si-close{display:none;align-items:center;justify-content:center;align-self:flex-end;min-width:40px;min-height:40px;width:40px;height:40px;background:transparent;border:0;color:#FAF0E1;border-radius:7px;margin-bottom:12px;padding:0}
+#sistid-sidebar .si-close .si-symbol{font-size:22px;width:22px}
+#sistid-sidebar .si-mini-profile{display:flex;align-items:center;gap:12px;margin:0 0 28px;padding:0;border:0;flex-shrink:0;min-width:0}
+#sistid-sidebar .si-mini-avatar{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#FAAA28;color:#1E1E1E;font-size:14px;font-weight:500;overflow:hidden}
+#sistid-sidebar .si-mini-identity{display:flex;flex-direction:column;gap:4px;min-width:0}
+#sistid-sidebar .si-mini-identity strong,#sistid-sidebar .si-mini-identity small{font-size:12px;font-weight:400;line-height:1.3;overflow-wrap:anywhere}
+#sistid-sidebar .si-mini-identity strong{font-size:14px;font-weight:500}
+#sistid-sidebar .si-mini-identity small{font-size:12px;font-weight:400;margin-top:0}
+#sistid-sidebar .si-nav{display:flex;flex-direction:column;gap:4px;padding:0;flex-shrink:0}
+#sistid-sidebar::-webkit-scrollbar{display:none}
+#sistid-sidebar .si-nav-item{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;border:0;background:transparent;color:#FAF0E1;border-radius:7px;padding:10px 12px;text-align:left;font-size:14px;font-weight:400;line-height:1.4;flex-shrink:0}
+#sistid-sidebar .si-nav-label{flex:1;min-width:0;overflow-wrap:anywhere}
+#sistid-sidebar .si-nav-icon{width:20px;flex:0 0 20px;color:inherit;font-size:20px}
+#sistid-sidebar .si-chevron{width:20px;font-size:20px;margin-left:auto;color:inherit;transition:transform .2s}
+#sistid-sidebar .si-nav-item[aria-expanded=true] .si-chevron{transform:rotate(180deg)}
+#sistid-sidebar .si-nav-item:hover{background:rgba(250,240,225,.07)}
+#sistid-sidebar .si-nav-item.si-ancestor,#sistid-sidebar .si-nav-item.si-ancestor:hover{color:#FAAA28;font-weight:500;background:transparent}
+#sistid-sidebar .si-nav-item[aria-current=page],#sistid-sidebar .si-nav-item[aria-current=page]:hover{background:rgba(250,240,225,.12);color:#FAAA28;font-weight:500}
+#sistid-sidebar .si-submenu{display:flex;flex-direction:column;gap:4px;padding:0 0 0 16px;flex-shrink:0}
+#sistid-sidebar .si-bottom{margin-top:250px;display:flex;flex-direction:column;gap:16px;flex-shrink:0}
+#sistid-sidebar .si-bottom p{margin:0;padding:16px;border:1px solid rgba(250,240,225,.4);border-radius:7px;color:#FAF0E1;font-size:12px;font-weight:400;text-align:left;line-height:1.5}
+#sistid-shell .si-workspace{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;height:100%;overflow:hidden;background:#FAF0E1}
+#sistid-header{height:75px;flex:0 0 75px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:#FDF8F2;border:0;border-bottom:1px solid #DFD4C5;position:relative;z-index:20;color:#1E1E1E;min-width:0}
+#sistid-header .si-location{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;font-weight:400;color:#1E1E1E;overflow:hidden;white-space:nowrap}
+#sistid-header .si-separator{color:#656565;flex-shrink:0}
+#sistid-header .si-location strong{font-weight:500;color:#A0191E}
+#sistid-header .si-actions{display:flex;align-items:center;gap:24px;flex-shrink:0;margin-left:auto}
+#sistid-header .si-icon-button{border:0;background:transparent;color:#1E1E1E;padding:0;position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;border-radius:7px}
+#sistid-header .si-icon-button .si-symbol{font-size:24px;width:24px}
+#sistid-header .si-icon-button:hover{background:#FAF0E1}
+#sistid-header .si-hamburger{display:none;width:40px;height:40px}
+#sistid-header .si-profile-switcher{position:relative;z-index:11}
+#sistid-header .si-profile-button{display:flex;align-items:center;gap:12px;background:transparent;border:0;border-radius:0;padding:0;color:#1E1E1E;text-align:left;min-width:0;flex-shrink:0}
+#sistid-header .si-profile-button:hover,#sistid-header .si-profile-button[aria-expanded=true]{background:transparent;border:0}
+#sistid-header .si-avatar{height:40px;width:40px;font-size:14px;border-radius:50%;background:#FAAA28;color:#1E1E1E;display:grid;place-items:center;font-weight:500;flex-shrink:0}
+#sistid-header .si-profile-identity{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:180px}
+#sistid-header .si-profile-identity strong,#sistid-header .si-profile-identity small{color:#656565;font-size:12px;font-weight:400;line-height:1.3;overflow-wrap:anywhere}
+#sistid-header .si-profile-identity strong{font-size:14px;font-weight:500;color:#1E1E1E}
+#sistid-header .si-profile-identity small{color:#656565;font-size:12px;font-weight:400}
+#sistid-header .si-more{color:#1E1E1E;font-size:24px;transform:none;flex-shrink:0;width:40px;height:40px;display:grid;place-items:center;border-radius:7px}
+#sistid-header .si-profile-menu{position:absolute;right:0;top:calc(100% + 9px);width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow-y:auto;background:#FDF8F2;border:1px solid #DFD4C5;box-shadow:none;border-radius:7px;padding:9px;z-index:50}
+#sistid-header .si-profile-heading{font-size:10px;font-weight:600;color:#656565;letter-spacing:.5px;text-transform:uppercase;padding:10px 11px 7px}
+#sistid-header .si-profile-menu [data-role]{display:block;width:100%;border:0;border-radius:7px;background:transparent;text-align:left;color:#1E1E1E;padding:11px 10px;font-size:12px;font-weight:400;overflow-wrap:anywhere}
+#sistid-header .si-profile-menu [data-role]:hover{background:#FDF8F2}
+#sistid-header .si-profile-menu [data-role][aria-checked=true]{background:#F1D5D6;color:#A0191E;font-weight:600}
+#si-scrim{position:fixed;inset:0;background:#1E1E1E38;z-index:210;border:0;padding:0}
+#sistid-content{flex:1;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;background:#FAF0E1;outline:none;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#C7B8A7 #FAF0E1}
+#sistid-header .si-bell,#sistid-header .si-hamburger{color:#A0191E}
+#sistid-header .si-location>span:first-child,#sistid-header .si-location strong{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#sistid-header .si-bell[data-unread=true]::after{content:"";position:absolute;top:7px;right:7px;width:8px;height:8px;background:#FAAA28;border:1px solid #FDF8F2;border-radius:50%}
+#sistid-header .si-profile-button:hover .si-more,#sistid-header .si-profile-button[aria-expanded=true] .si-more{background:#FAF0E1}
+#sistid-sidebar .si-mini-avatar img,#sistid-header .si-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#sistid-sidebar .si-nav-item:focus-visible{outline-color:#FAAA28;outline-offset:-2px}
+@media(max-width:800px){
+#sistid-sidebar{position:fixed;inset:0 auto 0 0;width:258px;max-width:85%;min-width:0;height:100dvh;flex:0 0 auto;visibility:hidden;transform:translateX(-100%);transition:transform .2s ease,visibility .2s ease}
+#sistid-sidebar.si-open{visibility:visible;transform:translateX(0)}
+#sistid-sidebar .si-close{display:inline-flex}
+#sistid-header{height:64px;flex-basis:64px;padding:8px;gap:6px;justify-content:flex-start}
+#sistid-header .si-hamburger{display:inline-flex}
+#sistid-header .si-location{flex:1;font-size:12px;gap:4px}
+#sistid-header .si-actions{gap:4px}
+#sistid-header .si-profile-identity{display:none}
+#sistid-header .si-avatar{width:32px;height:32px;font-size:12px}
+#sistid-header .si-profile-button{gap:12px}
+#sistid-header .si-icon-button,#sistid-header .si-more{width:36px;height:44px}
+#sistid-header .si-icon-button .si-symbol,#sistid-header .si-more{font-size:22px}
+#sistid-header .si-profile-menu{width:min(300px,calc(100vw - 16px))}
+}
+@media(prefers-reduced-motion:reduce){#sistid-sidebar,#sistid-sidebar .si-chevron{transition:none}}

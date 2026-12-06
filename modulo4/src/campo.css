@@ -1,0 +1,26 @@
+.campo-cabecalho, .campo-andamento, .campo-linha, .campo-acoes { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.campo-cabecalho { margin-bottom: 24px; }
+.campo-cabecalho p, .campo-ficha small, .campo-gravacao { color: var(--muted); }
+.campo-conexao { margin: 0 0 16px; }
+.campo-ficha { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: clamp(16px,3vw,30px); margin: 0 0 1rem; min-width: 0; }
+.campo-colunas { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.campo-ficha h2 { margin: 0 0 12px; }
+.campo-ficha small { display: block; margin: .4rem 0; }
+.campo-ficha label { display: grid; gap: .45rem; margin: .9rem 0; }
+.campo-ficha select,.campo-ficha textarea,.campo-ficha input:not([type=checkbox]):not([type=radio]) { width: 100%; min-height: 44px; border: 1px solid var(--field-border); border-radius: 6px; padding: .55rem .7rem; font: inherit; background: var(--card); color: var(--text); }
+.campo-ficha .campo-check, .campo-opcoes label { display: flex; align-items: center; gap: .65rem; min-height: 44px; }
+.campo-opcoes label { border-bottom: 1px solid var(--border); }
+.campo-ficha progress { width: 100%; height: .5rem; accent-color: var(--primary); margin: 8px 0 16px; }
+.campo-percurso { max-width: 760px; }
+.campo-linha { align-items: center; padding: 1rem 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.campo-caderno .text-btn { min-height: 44px; background: none; color: var(--primary-hover); text-decoration: underline; border: 0; font-weight: 500; }
+.campo-ficha .btn { min-height: 44px; }
+.campo-acoes { padding-top: .8rem; border-top: 1px solid var(--border); }
+.campo-ficha .campo-idioma { max-width: 16rem; }
+.comunidade-anexo { max-width: 100%; max-height: 18rem; display: block; }
+@container module-content (max-width: 680px) {
+  .campo-colunas { grid-template-columns: 1fr; gap: 0; }
+  .campo-cabecalho { align-items: start; flex-direction: column; gap: .3rem; }
+  .campo-linha { flex-wrap: wrap; }
+  .campo-ficha { font-size: 16px; }
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="SISTID — Registro de atividades. Protótipo acadêmico." name="description"/>
+<title>SISTID | Registro de atividades</title>
+<link href="../css/styles.css" rel="stylesheet"/>
+<script src="../js/theme.js"></script>
+<link href="../manifest.webmanifest" rel="manifest"/>
+<meta content="#A0191E" name="theme-color"/>
+<script>if(new URLSearchParams(location.search).get('sistid')==='1')document.documentElement.classList.add('sistid-embedded');</script>
+<script>if(new URLSearchParams(location.search).get('sistid')==='1'){const l=document.createElement('link');l.rel='stylesheet';l.href='../../shared/embed.css?v=admin-scroll-20261117';document.head.append(l);const s=document.createElement('script');s.src='../../shared/embed.js';s.async=false;s.defer=true;document.head.append(s);}</script>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=swap" rel="stylesheet"/>
+<link href="../css/estrutura.css" rel="stylesheet"/>
+<link href="../css/recomposicao.css" rel="stylesheet"/><link rel="stylesheet" href="../../padrao.css"><script src="../../inicio.js"></script></head>
+<body data-page="audit">
+<div id="app-root"></div>
+<template id="page-template">
+<section class="page-head"><div><h1>Registro de atividades</h1><div class="page-context">Transparência e rastreabilidade</div><p>Exemplo de trilha de auditoria para apoiar a identificação de operações administrativas relevantes.</p></div></section>
+
+<section class="panel records-panel"><div class="panel-head"><div><h2>Histórico de operações</h2><p>Exemplos de ações administrativas registradas</p></div><span class="tag tag-gold">Simulado</span></div><div class="toolbar"><div class="search filter-field"><label for="auditSearch">Pesquisar registros</label><input aria-label="Pesquisar no histórico" id="auditSearch" placeholder="Pesquisar ação ou responsável..." type="search"/></div><button class="btn" id="exportAuditButton" type="button"><span aria-hidden="true" class="si-symbol">download</span> Exportar CSV</button></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Ação</th><th scope="col">Responsável</th><th scope="col">Data / horário</th><th scope="col">Categoria</th></tr></thead><tbody id="auditBody"></tbody></table><div class="empty" id="auditEmpty" style="display:none">Nenhuma atividade encontrada para essa pesquisa.</div></div></section>
+<div class="notice" style="margin-top:18px">Em uma versão real, os registros de auditoria deverão ser protegidos contra alterações por pessoas não autorizadas e registrar, quando aplicável, usuário, data, horário, ação e registro afetado.</div>
+</template>
+<script src="../js/data.js"></script>
+<script src="../js/roles.js"></script>
+<script src="../js/utils.js"></script><script src="../../perfis.js"></script><script src="../../contas.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/app.js"></script><script src="../js/structure-data.js"></script><script src="../js/estrutura.js"></script>
+<script src="../js/pages/audit.js"></script>
+<script src="../js/offline.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../../ponte.js"></script></body>
+</html>

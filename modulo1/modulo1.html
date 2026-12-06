@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Protótipo acadêmico SISTID — Governança Institucional e Intercultural." name="description"/>
+<title>SISTID | Entrar</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#A0191E" name="theme-color"/>
+<script>if(new URLSearchParams(location.search).get('sistid')==='1')document.documentElement.classList.add('sistid-embedded');</script>
+<script>if(new URLSearchParams(location.search).get('sistid')==='1'){const l=document.createElement('link');l.rel='stylesheet';l.href='../shared/embed.css?v=admin-scroll-20261117';document.head.append(l);const s=document.createElement('script');s.src='../shared/embed.js';s.async=false;s.defer=true;document.head.append(s);}</script>
+<link href="css/recomposicao.css" rel="stylesheet"/><link rel="stylesheet" href="../padrao.css"><script src="../inicio.js"></script></head>
+<body>
+<section class="login-screen" id="loginScreen">
+<div class="login-showcase">
+<div class="auth-brand"><img alt="SISTID" src="../assets/logoregular.png"/></div>
+
+<div>
+<span class="demo-pill">PROTÓTIPO ACADÊMICO</span><span class="showcase-offline" id="loginOfflineStatus" role="status">● Verificando conexão</span>
+<h1>Governança institucional e intercultural</h1>
+<p>Um ambiente demonstrativo para organizar instituições, comunidades, usuários e perfis de acesso, com atenção à transparência e à participação intercultural.</p>
+<div class="login-feature"><div class="feature-icon"><span aria-hidden="true" class="si-symbol">account_balance</span></div><div><strong>Gestão centralizada</strong><small>Visualize cadastros e acompanhe informações de demonstração em um só lugar.</small></div></div>
+<div class="login-feature"><div class="feature-icon"><span aria-hidden="true" class="si-symbol">verified_user</span></div><div><strong>Uso responsável dos dados</strong><small>Uma proposta que prioriza validação, cuidado e respeito aos protocolos comunitários.</small></div></div>
+</div>
+<small class="showcase-foot">SISTID · Módulo 1 · Versão demonstrativa</small>
+</div>
+
+<div class="login-panel">
+<div class="login-card">
+<form id="loginForm">
+<div class="eyebrow">Acesso institucional</div>
+<h2>Entre na sua conta</h2>
+<p class="login-intro">Informe seu e-mail e senha para acessar o perfil vinculado à sua conta.</p>
+<div class="quick-demo-anchor" id="quickDemoAnchor">
+<button aria-controls="quickDemoPanel" aria-expanded="false" aria-label="Selecionar conta de demonstração" class="quick-demo-trigger" id="quickDemoTrigger" title="Contas de demonstração" type="button">
+<span aria-hidden="true" class="si-symbol">mail</span>
+</button>
+<div class="quick-demo-panel" hidden="" id="quickDemoPanel">
+<strong>Entrada de demonstração</strong>
+<p>Escolha um módulo e perfil para preencher os campos.</p>
+<label for="quickDemoModule">Módulo</label>
+<select id="quickDemoModule"></select>
+<label for="quickDemoRole">Perfil</label>
+<select id="quickDemoRole"></select>
+<button class="quick-demo-fill" id="quickDemoFill" type="button">Preencher login</button>
+<small>Somente contas fictícias · não realiza o login automaticamente</small>
+</div>
+</div>
+<div class="login-error" id="loginError" role="alert"></div>
+<div class="login-field"><label for="loginEmail">E-mail da conta</label><input autocomplete="username" id="loginEmail" placeholder="seu.email@exemplo.com" required="" type="email"/></div>
+<div class="login-field"><label for="loginPassword">Senha</label><input autocomplete="current-password" id="loginPassword" placeholder="Digite sua senha" required="" type="password"/></div>
+<button class="btn btn-primary login-submit" type="submit">Entrar no sistema <span><span aria-hidden="true" class="si-symbol">arrow_forward</span></span></button>
+<button class="login-link" id="showRegister" type="button">Solicitar uma conta</button>
+<p class="login-disclaimer">Protótipo acadêmico: contas e senhas ficam apenas neste navegador. Não use senhas reais nem dados sensíveis.</p>
+</form>
+<form class="register-screen" id="registerForm">
+<div class="register-heading">
+<div class="register-kicker"><span class="register-kicker-dot"></span> Solicitação de acesso</div>
+<h2>Solicitar acesso</h2>
+<p class="login-intro">Preencha seus dados para que a administração ou a gestão do programa avalie sua solicitação.</p>
+<div aria-label="Etapas do cadastro" class="registration-progress">
+<span><b>01</b> Seus dados</span><span><b>02</b> Seu perfil</span><span><b>03</b> Segurança</span>
+</div>
+</div>
+<div aria-live="polite" class="login-error" id="registerError" role="alert"></div>
+<section aria-labelledby="personalTitle" class="register-section auth-group">
+<div class="register-section-title"><span class="section-number">01</span><div><h3 id="personalTitle">Informações pessoais</h3><p>Como podemos identificar você?</p></div></div>
+<div class="register-fields">
+<div class="login-field"><label for="registerName">Nome completo <span aria-hidden="true">*</span></label><input autocomplete="name" id="registerName" maxlength="100" placeholder="Como você se chama?" required="" type="text"/></div>
+<div class="login-field"><label for="registerEmail">E-mail <span aria-hidden="true">*</span></label><input autocomplete="email" id="registerEmail" inputmode="email" maxlength="150" placeholder="seunome@exemplo.com" required="" type="email"/></div>
+</div>
+</section>
+<section aria-labelledby="roleTitle" class="register-section auth-group">
+<div class="register-section-title"><span class="section-number">02</span><div><h3 id="roleTitle">Seu vínculo com o SISTID</h3><p>Primeiro escolha um módulo. Depois selecione o perfil correspondente.</p></div></div>
+<div class="register-fields">
+<div class="login-field register-choice-field">
+<label id="registerModuleTitle">01 — Selecione seu módulo <span aria-hidden="true">*</span></label>
+<p class="choice-instruction">Escolha a área em que você vai atuar.</p>
+<select aria-hidden="true" class="choice-source-select" id="registerModule" tabindex="-1"><option value="">Escolha um módulo</option></select>
+<div aria-labelledby="registerModuleTitle" class="module-choice-grid" id="registerModuleButtons" role="group"></div>
+</div>
+<div class="login-field register-choice-field">
+<div class="choice-heading"><label id="registerRoleTitle">02 — Escolha seu perfil <span aria-hidden="true">*</span></label><span class="choice-hint-count" id="availableRolesHint">Selecione um módulo</span></div>
+<p class="choice-instruction">Os perfis mudam conforme o módulo selecionado.</p>
+<select aria-hidden="true" class="choice-source-select" disabled="" id="registerRole" tabindex="-1"><option value="">Primeiro escolha o módulo</option></select>
+<div aria-labelledby="registerRoleTitle" class="profile-choice-grid" id="registerRoleButtons" role="group"></div>
+</div>
+<div class="login-field register-link-field"><label for="registerLink">Instituição, comunidade ou função <em>(opcional)</em></label><input id="registerLink" maxlength="150" placeholder="Ex.: equipe de campo" type="text"/></div>
+<div aria-live="polite" class="register-field-full" id="roleHint"><span class="role-help-icon"><span aria-hidden="true" class="si-symbol">info</span></span><span id="roleHintText">Escolha seu módulo para visualizar os perfis disponíveis.</span></div>
+</div>
+</section>
+<section aria-labelledby="securityTitle" class="register-section auth-group">
+<div class="register-section-title"><span class="section-number">03</span><div><h3 id="securityTitle">Proteja seu acesso</h3><p>Crie uma senha exclusiva para esta demonstração.</p></div></div>
+<div class="register-fields">
+<div class="login-field"><label for="registerPassword">Criar senha <span aria-hidden="true">*</span></label><div class="password-field"><input autocomplete="new-password" id="registerPassword" minlength="8" placeholder="No mínimo 8 caracteres" required="" type="password"/><button aria-label="Mostrar senha" class="password-toggle" data-password-target="registerPassword" type="button">Mostrar</button></div><div aria-hidden="true" class="password-meter"><span id="passwordMeterFill"></span></div><small class="field-assist" id="passwordHint">Use pelo menos 8 caracteres.</small></div>
+<div class="login-field"><label for="registerConfirm">Confirmar senha <span aria-hidden="true">*</span></label><div class="password-field"><input autocomplete="new-password" id="registerConfirm" minlength="8" placeholder="Repita sua senha" required="" type="password"/><button aria-label="Mostrar confirmação de senha" class="password-toggle" data-password-target="registerConfirm" type="button">Mostrar</button></div><small aria-live="polite" class="field-assist" id="confirmHint">Digite a mesma senha nos dois campos.</small></div>
+</div>
+</section>
+<div class="register-note"><span class="register-note-icon"><span aria-hidden="true" class="si-symbol">info</span></span><span><b>Seu perfil precisa de aprovação.</b> Escolhê-lo aqui não concede acesso automático. O administrador ou o gestor autorizado avalia a solicitação antes de liberar a conta.</span></div>
+<button class="btn btn-primary login-submit register-submit" type="submit">Enviar minha solicitação <span aria-hidden="true"><span aria-hidden="true" class="si-symbol">arrow_forward</span></span></button>
+<button class="login-link" id="showLogin" type="button"><span class="si-symbol" aria-hidden="true">arrow_back</span> Voltar para o login</button>
+<p class="register-privacy">Demonstração local: não informe senhas habituais ou dados sensíveis. O armazenamento deste protótipo não é criptografado.</p>
+</form>
+</div>
+</div>
+</section>
+<script>
+if(new URLSearchParams(location.search).has('logout')) {
+  try {
+    sessionStorage.removeItem('sistidDemoAuthenticated');
+    sessionStorage.removeItem('sistidDemoProfile');
+    sessionStorage.removeItem('sistidQuickModule');
+  } catch(e){}
+}
+</script>
+<script src="js/data.js"></script>
+<script src="js/roles.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/module-routing.js"></script><script src="../perfis.js"></script><script src="../contas.js"></script>
+<script src="js/module-role-picker.js"></script>
+
+<script src="js/auth.js"></script>
+<script src="js/offline.js"></script>
+<script src="js/icons.js"></script>
+<script src="../ponte.js"></script></body>
+</html>

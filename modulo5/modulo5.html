@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SISTID · Monitoramento e avaliação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="script.js"></script>
+<link rel="stylesheet" href="../padrao.css"><script src="../inicio.js"></script></head>
+<body>
+<div id="sistid-shell">
+  <aside id="sistid-sidebar" aria-label="Navegação institucional">
+    <div class="si-brand">
+      <button class="si-close" type="button" aria-label="Fechar menu"><span class="si-symbol" aria-hidden="true">close</span></button>
+      <img class="si-logo" src="../assets/logoregular.png" alt="SISTID — Sistema de Inteligência Socioterritorial das Terras Indígenas Desintrusadas">
+    </div>
+    <div class="si-mini-profile"><span class="si-mini-avatar" aria-hidden="true" id="si-side-avatar"></span><div class="si-mini-identity"><strong id="si-side-name"></strong><small id="si-side-role"></small></div></div>
+    <nav class="si-nav" id="si-nav" aria-label="Menu principal"></nav>
+    <div class="si-bottom">
+      <button class="si-nav-item" id="si-logout" type="button"><span class="si-symbol si-nav-icon" aria-hidden="true">logout</span><span class="si-nav-label">Sair da conta</span></button>
+      <p id="si-footer"></p>
+    </div>
+  </aside>
+  <button id="si-scrim" type="button" aria-label="Fechar menu lateral" hidden></button>
+  <div class="si-workspace">
+    <header id="sistid-header">
+      <button class="si-icon-button si-hamburger" id="si-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sistid-sidebar"><span class="si-symbol" aria-hidden="true">menu</span></button>
+      <div class="si-location"><span id="si-module"></span><span class="si-separator" aria-hidden="true">·</span><strong id="si-page"></strong></div>
+      <div class="si-actions">
+        <button class="si-icon-button si-bell" id="si-notifications" type="button" aria-label="Notificações"><span class="si-symbol" aria-hidden="true">notifications</span></button>
+        <div class="si-profile-switcher">
+          <button class="si-profile-button" id="si-profile-button" type="button" aria-label="Alternar perfil" aria-haspopup="menu" aria-expanded="false" aria-controls="si-profile-menu">
+            <span class="si-avatar" id="si-avatar" aria-hidden="true"></span><span class="si-profile-identity"><strong id="si-name"></strong><small id="si-role"></small></span><span class="si-symbol si-more" aria-hidden="true">more_vert</span>
+          </button>
+          <div class="si-profile-menu" id="si-profile-menu" role="menu" aria-label="Selecionar perfil" hidden><div class="si-profile-heading" aria-hidden="true">Selecionar perfil</div><div id="si-profile-options"></div></div>
+        </div>
+      </div>
+    </header>
+    <main id="sistid-content" aria-label="Área de conteúdo do módulo" tabindex="-1"></main>
+  </div>
+</div>
+<section class="si-login" id="si-login" hidden><img src="../assets/logovermelha.png" alt="SISTID"><h1>Monitoramento e avaliação</h1><p>Selecione um perfil para acessar a demonstração local. O login institucional ainda não está integrado.</p><button class="botao" data-login="gestor">Gestor do Programa</button><button class="botao sec" data-login="lideranca">Liderança Indígena</button></section>
+<template id="page-visao-geral">
+<div class="tela">
+
+<main>
+<div class="so-print"><img alt="" src="../assets/logoregular.png"/><div><b>Resumo · Visão geral</b><span data-gerado=""></span></div></div>
+<div class="cabeca">
+<div>
+
+<h1>Visão geral</h1>
+<p>Acompanhe os resultados, as ações e os sinais de atenção do território.</p>
+</div>
+<button class="botao" data-exportar="resumo-visao-geral" data-sem-print="" type="button">Exportar resumo</button>
+</div><p class="scope-note" id="scope-note">Dados demonstrativos do protótipo. As fontes integradas ainda não estão conectadas.</p>
+<section aria-label="Filtros" class="card filtros">
+<label>Território<select id="f-territorio"><option value="">Todos os territórios</option></select></label>
+<label>Comunidades<select id="f-comunidade"><option value="">Todas as comunidades</option></select></label>
+<label>Período<select id="f-periodo"></select></label>
+<button type="button">Filtros</button>
+</section>
+<section class="kpis">
+<div class="card kpi faixa-neutro"><small>Territórios acompanhados</small><strong id="k-territorios">3</strong><span id="k-comunidades">10 comunidades acompanhadas</span></div>
+<div class="card kpi faixa-neutro"><small>População abrangida</small><strong id="k-pop">1.280</strong><span>Pessoas no território</span></div>
+<div class="card kpi faixa-atencao"><small>Metas cumpridas</small><strong id="k-cumpridas">4</strong><span id="k-cumpridas-tot">de 12 metas criadas</span></div>
+<div class="card kpi faixa-atencao" id="k-metas-card"><small>Metas em andamento</small><strong id="k-metas-and">8</strong><span id="k-metas-tot">8 em andamento · 0 não iniciadas</span></div>
+</section>
+<section class="grade">
+<div class="card" id="card-evolucao">
+<h2>Evolução das ações</h2>
+<p class="leg" id="evo-leg"></p>
+<p class="leg" data-vazio="" style="display:none">Sem dados registrados neste período.</p>
+<div data-corpo="">
+<svg aria-label="Linha de ações executadas e meta mensal no período" data-anim="" id="evo-svg" role="img" viewbox="0 0 580 200"></svg>
+<div class="legenda"><span><i class="pt" style="background:var(--verde)"></i>Ações executadas</span><span><i class="pt" style="background:var(--ouro)"></i>Meta mensal</span></div>
+<p class="leg" id="evo-local" hidden></p>
+</div>
+</div>
+<div class="card">
+<h2 id="comparacao-titulo">Comparação entre territórios</h2>
+<p class="leg" id="comparacao-leg"></p>
+<div id="comparacao"></div>
+<p class="leg" id="comparacao-total" style="margin-top:24px"></p>
+</div>
+<div class="card" id="card-fontes">
+<h2>Fontes de dados</h2>
+<p class="leg" id="fontes-leg"></p>
+<p class="leg" data-vazio="" style="display:none">Sem dados registrados neste período.</p>
+<div class="duplo" data-corpo="">
+<svg aria-label="Registros validados por fonte" data-anim="" id="rosca-svg" role="img" viewbox="0 0 120 120" width="180">
+<g data-rosca="" fill="none" id="rosca-g" stroke-width="14" transform="rotate(-90 60 60)"></g>
+<text id="rosca-n" style="font-size:20px;font-weight:500;fill:#1E1E1E" text-anchor="middle" x="60" y="64"></text>
+<text style="font-size:6px" text-anchor="middle" x="60" y="76">registros validados</text>
+</svg>
+<div class="fontes" id="fontes-lista"></div>
+</div>
+</div>
+<div class="card" id="card-dimensoes">
+<h2>Desempenho por dimensão</h2>
+<p class="leg" id="dim-leg"></p>
+<p class="leg" data-vazio="" style="display:none">Sem dados registrados neste período.</p>
+<div class="duplo" data-corpo="">
+<svg aria-label="Radar de desempenho por dimensão" data-anim="" role="img" viewbox="0 0 300 200" width="300">
+<g fill="none" stroke="#DFD4C5" transform="translate(50 0)">
+<polygon points="100,30 160.6,65 160.6,135 100,170 39.4,135 39.4,65"></polygon>
+<polygon points="100,65 130.3,82.5 130.3,117.5 100,135 69.7,117.5 69.7,82.5"></polygon>
+<polygon data-cx="100" data-cy="100" data-radar="" fill="rgba(160,25,30,.2)" id="radar-poly" points="100,49.6 141.2,76.2 149.1,128.4 100,152.5 61.2,122.4 52.7,72.7" stroke="#A0191E" stroke-width="2" vector-effect="non-scaling-stroke"></polygon>
+</g>
+<g text-anchor="middle"><text x="150" y="20">Gestão Ambiental e Territorial</text><text x="150" y="190">Governança Territorial</text></g>
+<text x="216" y="62">Econômico</text><text x="216" y="141">Social, Saúde</text><text x="216" y="153">e Educação</text>
+<g text-anchor="end"><text x="84" y="141">Políticas</text><text x="84" y="153">Públicas</text><text x="84" y="62">Territorial</text></g>
+</svg>
+<div class="dim" id="dim-lista"></div>
+</div>
+</div>
+</section>
+<section class="grade grade-extra">
+<div class="card">
+<h2>Metas sem atualização</h2>
+<p class="leg" id="parados-leg">Alertas abertos há mais de 30 dias sem atualização</p>
+<div id="parados-lista"></div>
+</div>
+<div class="card">
+<h2>Metas próximas do cumprimento</h2>
+<p class="leg" id="proximas-leg">Metas acima de 70% que ainda não chegaram a 100%</p>
+<div id="proximas-lista"></div>
+</div>
+</section>
+<p class="rodape" data-sync=""></p>
+</main>
+</div>
+
+
+
+
+
+
+
+
+
+
+</template>
+<template id="page-indicadores">
+<div class="tela">
+
+<main>
+<div class="cabeca">
+<div>
+
+<h1>Indicadores e metas</h1>
+<p>Monitore metas pactuadas, acompanhe resultados e identifique prioridades de atuação.</p>
+</div>
+<div class="cabeca-acoes">
+<button class="botao sec" id="btn-metas-cumpridas" type="button">Exibir metas cumpridas</button>
+<button class="botao" id="btn-add-meta" type="button">+ Adicionar meta</button>
+</div>
+</div>
+<div class="abas" role="tablist">
+<button class="ativa" data-cat="gat" type="button">Gestão Ambiental e Territorial</button>
+<button data-cat="eco" type="button">Econômico</button>
+<button data-cat="soc" type="button">Social, Saúde e Educação</button>
+<button data-cat="gov" type="button">Governança Territorial</button>
+<button data-cat="pol" type="button">Políticas Públicas</button>
+</div>
+<section aria-label="Filtros" class="card filtros">
+<label>Território<select id="f-territorio"></select></label>
+<label>Comunidades<select id="f-comunidade"></select></label>
+<label>Período<select id="f-periodo"></select></label>
+<button type="button">Filtros</button>
+</section>
+<section class="kpis4">
+<div class="card faixa-neutro"><div><small>Metas ativas</small><strong id="k-total"></strong></div><i class="ico si-symbol" aria-hidden="true">assignment</i><span id="k-cat"></span></div>
+<div class="card faixa-ok"><div><small>Metas em andamento</small><strong id="k-andamento"></strong></div><i class="ico ok si-symbol" aria-hidden="true">schedule</i><span id="k-andamento-p"></span></div>
+<div class="card faixa-atrasado"><div><small>Metas atrasadas</small><strong id="k-atrasado"></strong></div><i class="ico ra si-symbol" aria-hidden="true">warning</i><span id="k-atrasado-p"></span></div>
+<div class="card faixa-atencao"><div><small>Prazo mais próximo</small><strong id="k-prazo" style="font-size:20px"></strong></div><i class="ico at si-symbol" aria-hidden="true">calendar_month</i><span id="k-prazo-p"></span></div>
+</section>
+<section class="card tabela-card">
+<div class="ferramentas">
+<input aria-label="Buscar indicador" id="busca" placeholder="Buscar indicador..." type="search"/>
+<div aria-label="Filtrar por status" class="chips" id="chips-status" role="group">Status:
+            <button aria-pressed="false" class="badge media" data-status="media" type="button">● Em andamento</button>
+<button aria-pressed="false" class="badge alta" data-status="alta" type="button">● Atrasada</button>
+</div>
+</div>
+<div class="rolagem">
+<table>
+<thead><tr><th>Indicador</th><th>Meta</th><th>Resultado</th><th>Progresso</th><th>Status</th><th>Data limite</th><th>Última atualização</th><th></th></tr></thead>
+<tbody id="linhas"></tbody>
+</table>
+</div>
+<div class="rodape-tab"><span id="r-tab"></span><span class="rodape-dir"><button class="btn-inat" id="btn-inativas" type="button">Ver metas inativas</button><span class="pag">‹ <span class="atual-pg">1</span> ›</span></span></div>
+</section>
+<section aria-live="polite" class="card" id="painel">
+<h2 id="p-titulo"></h2>
+<p class="leg" id="p-sub"></p>
+<div class="painel">
+<div>
+<p class="desc" id="p-desc"></p>
+<div class="mini">
+<div><small id="p-metarot">Meta semestral</small><strong id="p-meta"></strong></div>
+<div><small>Resultado atual</small><strong id="p-res"></strong></div>
+<div><small>Data limite</small><strong id="p-prazo" style="font-size:20px"></strong></div>
+</div>
+<span class="badge" id="p-status" style="margin:0"></span>
+</div>
+<div>
+<h3 id="p-gtitulo"></h3>
+<svg aria-label="Evolução do indicador de janeiro a junho" id="p-svg" role="img" viewbox="0 0 580 200"></svg>
+<div class="legenda"><span><i class="pt" style="background:var(--verde)"></i><span id="p-leg1"></span></span><span><i class="pt" style="background:var(--ouro)"></i><span id="p-leg2"></span></span></div>
+<p class="leg" id="p-serie" style="margin-top:8px"></p>
+</div>
+</div>
+</section>
+<p class="rodape" data-sync=""></p>
+</main>
+</div>
+<dialog aria-labelledby="m-titulo" class="janela" id="modal">
+<div class="jan-int">
+<div class="jan-cab">
+<div><h2 id="m-titulo"></h2></div>
+<div style="display:flex;align-items:center;gap:12px"><span class="badge" id="m-status" style="margin:0"></span><button aria-label="Voltar" class="jan-x" data-fechar="" type="button"><span aria-hidden="true" class="si-symbol">arrow_back</span> Voltar</button></div>
+</div>
+<section class="jan-sec"><h3>Descrição do indicador</h3><p id="m-desc"></p></section>
+<section class="jan-sec jan-duo">
+<div class="jan-caixa"><h3>Meta estabelecida</h3><strong id="m-meta"></strong><span id="m-metatxt"></span></div>
+<div class="jan-caixa"><h3>Resultado atual</h3><strong id="m-res"></strong><span id="m-restxt"></span></div>
+</section>
+<section class="jan-sec" id="m-prog">
+<h3>Atualizar progresso</h3>
+<p class="jan-ajuda">Informe quanto da meta já foi realizado; o percentual é calculado automaticamente. Indicadores alimentados por outros módulos são atualizados sozinhos, mas o ajuste manual fica disponível em todas as metas.</p>
+<div class="prog-form">
+<div>
+<label for="m-real">Realizado até agora</label>
+<div class="com-unid">
+<input aria-describedby="m-real-erro m-real-info" autocomplete="off" id="m-real" inputmode="decimal" type="text"/>
+<span class="unid" id="m-real-un"></span>
+</div>
+</div>
+<div aria-live="polite" class="prog-prev">de <b id="m-real-meta"></b> <span class="seta">→</span> <b id="m-real-pct"></b></div>
+<button class="botao" id="m-salvar" type="button">Salvar progresso</button>
+</div>
+<p class="erro" hidden="" id="m-real-erro" role="alert"></p>
+<p class="jan-info" id="m-real-info" role="status"></p>
+</section>
+<section class="jan-sec">
+<h3>Histórico de resultados</h3>
+<svg aria-label="Evolução mensal do indicador de janeiro a junho" id="m-svg" role="img" viewbox="0 0 580 200"></svg>
+<div class="legenda"><span><i class="pt" style="background:var(--verde)"></i><span id="m-leg1"></span></span><span><i class="pt" style="background:var(--ouro)"></i><span id="m-leg2"></span></span></div>
+<p class="leg" id="m-serie" style="margin:8px 0 0;color:var(--cinza);font-size:12px"></p>
+</section>
+<section class="jan-sec jan-duo">
+<div><h3>Responsável pela execução da meta</h3><p id="m-resp"></p></div>
+<div><h3 id="m-prazo-t">Data limite</h3><p id="m-prazo"></p></div>
+</section>
+<section class="jan-sec" id="m-loc-sec">
+<h3>Territórios e comunidades</h3>
+<div id="m-loc"></div>
+</section>
+<section class="jan-sec" hidden="" id="m-just-sec">
+<h3>Justificativa de atraso (+60 dias)</h3>
+<p class="jan-obs" id="m-just-txt"></p>
+</section>
+<div class="jan-rod jan-rod-del" id="m-rod">
+<button class="botao sec" hidden="" id="m-justificar-btn" type="button">Justificar atraso</button>
+<button class="botao sec" id="m-inativar" type="button">Inativar meta</button>
+<button class="botao" data-fechar="" type="button">Fechar</button>
+</div>
+<div aria-describedby="m-conf-txt" aria-labelledby="m-conf-t" class="jan-confirma jan-confirma-inat" hidden="" id="m-confirma" role="alertdialog">
+<p><b id="m-conf-t">Inativar esta meta?</b> <span id="m-conf-txt"></span></p>
+<div class="motivo-inat">
+<label for="m-motivo">Motivo da inativação <b class="req">*</b></label>
+<select aria-describedby="m-motivo-erro" id="m-motivo" required="">
+<option value="">Selecione um motivo</option>
+<option>Prazo inviável</option>
+<option>A equipe mudou</option>
+<option>Foco em outras atividades</option>
+<option>Sem recursos</option>
+<option>Fatores externos</option>
+<option>Outros motivos</option>
+</select>
+<p class="erro" hidden="" id="m-motivo-erro" role="alert">Selecione o motivo da inativação.</p>
+</div>
+<p class="erro" hidden="" id="m-conf-erro" role="alert"></p>
+<div class="jan-confirma-acoes">
+<button class="botao sec" id="m-conf-nao" type="button">Cancelar</button>
+<button class="botao" id="m-conf-sim" type="button">Sim, inativar</button>
+</div>
+</div>
+</div>
+</dialog>
+
+<dialog aria-labelledby="a60-titulo" class="janela janela-form" id="modal-atraso60">
+<form class="jan-int" id="form-atraso60" novalidate="">
+<div class="jan-cab">
+<div>
+
+<h2 id="a60-titulo">Por que esta meta está atrasada?</h2>
+</div>
+<button aria-label="Voltar" class="jan-x" data-fechar-a60="" type="button"><span aria-hidden="true" class="si-symbol">arrow_back</span> Voltar</button>
+</div>
+<p class="jan-ajuda" id="a60-desc" style="margin:12px 0 0"></p>
+<div class="campo">
+<label for="a60-motivo">Motivo do atraso <b class="req">*</b></label>
+<select aria-describedby="a60-motivo-erro" id="a60-motivo" required="">
+<option value="">Selecione um motivo</option>
+<option>Prazo inviável</option>
+<option>A equipe mudou</option>
+<option>Foco em outras atividades</option>
+<option>Sem recursos</option>
+<option>Fatores externos</option>
+<option>Outros motivos</option>
+</select>
+<p class="erro" hidden="" id="a60-motivo-erro" role="alert">Selecione o motivo do atraso.</p>
+</div>
+<div class="campo">
+<label for="a60-obs">Detalhamento adicional <span class="opc">(opcional)</span></label>
+<textarea id="a60-obs" maxlength="240" placeholder="Explique brevemente o contexto ou o que é necessário para retomar a meta." rows="3"></textarea>
+</div>
+<div class="jan-rod jan-rod-form" style="flex-wrap:wrap;gap:10px">
+<button class="botao sec" data-fechar-a60="" type="button">Responder depois</button>
+<button class="botao sec" id="a60-inativar" type="button">Inativar meta com este motivo</button>
+<button class="botao" id="a60-salvar" type="submit">Registrar justificativa</button>
+</div>
+</form>
+</dialog>
+<dialog aria-labelledby="cump-titulo" class="janela janela-inat" id="modal-cumpridas">
+<div class="jan-int">
+<div class="jan-cab">
+<div><h2 id="cump-titulo">Metas cumpridas</h2></div>
+<button aria-label="Voltar" class="jan-x" data-fechar-cump="" type="button"><span aria-hidden="true" class="si-symbol">arrow_back</span> Voltar</button>
+</div>
+<p class="jan-ajuda" style="margin:12px 0 0">Metas finalizadas (100% concluídas) e a respectiva data em que foram cumpridas.</p>
+<div class="rolagem">
+<table class="tab-inat">
+<thead>
+<tr>
+<th>Meta</th>
+<th>Progresso</th>
+<th>Data de cumprimento</th>
+<th>Data limite</th>
+<th>Responsável</th>
+</tr>
+</thead>
+<tbody id="linhas-cumpridas"></tbody>
+</table>
+</div>
+<div class="jan-rod"><button class="botao" data-fechar-cump="" type="button">Fechar</button></div>
+</div>
+</dialog>
+<dialog aria-labelledby="inat-titulo" class="janela janela-inat" id="modal-inativas">
+<div class="jan-int">
+<div class="jan-cab">
+<div><h2 id="inat-titulo">Metas inativas</h2></div>
+<button aria-label="Voltar" class="jan-x" data-fechar-inat="" type="button"><span aria-hidden="true" class="si-symbol">arrow_back</span> Voltar</button>
+</div>
+<p class="jan-ajuda" style="margin:12px 0 0">Metas inativas não têm status e não entram em nenhuma contagem, inclusive a da Visão geral. O progresso exibido é o que a meta tinha quando foi inativada. Reative uma meta para ela voltar à lista.</p>
+<div class="rolagem">
+<table class="tab-inat">
+<thead><tr><th>Meta</th><th>Progresso na inativação</th><th>Data de criação</th><th>Data de inativação</th><th>Motivo</th><th>Data limite</th><th></th></tr></thead>
+<tbody id="linhas-inat"></tbody>
+</table>
+</div>
+<div class="jan-rod"><button class="botao" data-fechar-inat="" type="button">Fechar</button></div>
+</div>
+</dialog>
+<dialog aria-labelledby="f-titulo" class="janela janela-form" id="modal-meta">
+<form class="jan-int" id="form-meta" novalidate="">
+<div class="jan-cab">
+<div><div class="modulo-etq" id="f-etq" hidden>NOVA META</div><h2 id="f-titulo">Adicionar meta</h2></div>
+<button aria-label="Voltar" class="jan-x" data-fechar-meta="" type="button"><span aria-hidden="true" class="si-symbol">arrow_back</span> Voltar</button>
+</div>
+<p class="ajuda" hidden="" id="f-reativar-aj" style="margin:12px 0 0">Os dados da meta inativa já vêm preenchidos. Altere o que quiser e confirme para reativá-la. O progresso já registrado é mantido (se você trocar o indicador, ele recomeça do zero).</p>
+<div class="campo">
+<label for="f-cat">Categoria <b class="req">*</b></label>
+<select aria-describedby="e-cat" id="f-cat" required="">
+<option value="">Selecione uma categoria</option>
+</select>
+<p class="erro" hidden="" id="e-cat" role="alert"></p>
+</div>
+<fieldset class="campo" disabled="" id="f-ind">
+<legend>Indicador <b class="req">*</b></legend>
+<p class="ajuda" id="f-ind-ajuda">Selecione primeiro a categoria para escolher ou criar um indicador.</p>
+<div class="opcoes">
+<label class="opcao"><input checked="" name="f-modo" type="radio" value="existente"/>
+<span><b>Selecionar indicador existente</b><small>Escolha entre os indicadores já cadastrados na categoria.</small></span></label>
+<label class="opcao"><input name="f-modo" type="radio" value="novo"/>
+<span><b>Criar novo indicador</b><small>Cadastre um indicador que ainda não existe no sistema.</small></span></label>
+</div>
+<div id="f-bloco-exist">
+<label for="f-sel">Indicador cadastrado</label>
+<select aria-describedby="e-sel f-desc" id="f-sel"></select>
+<p class="erro" hidden="" id="e-sel" role="alert"></p>
+<p class="previa-ind" hidden="" id="f-desc"></p>
+</div>
+<div hidden="" id="f-bloco-novo">
+<label for="f-nome">Nome do indicador</label>
+<input aria-describedby="e-nome" id="f-nome" maxlength="80" placeholder="Ex.: Mulheres em cargos de liderança" type="text"/>
+<p class="erro" hidden="" id="e-nome" role="alert"></p>
+<label for="f-unid">Unidade de medida</label>
+<select aria-describedby="e-unid" id="f-unid">
+<option value="">Selecione a unidade</option>
+<option>Número absoluto</option>
+<option>Percentual (%)</option>
+<option>Valor em reais (R$)</option>
+<option>Hectares (ha)</option>
+</select>
+<p class="erro" hidden="" id="e-unid" role="alert"></p>
+<label for="f-descnovo">Descrição <span class="opc">(opcional)</span></label>
+<textarea id="f-descnovo" maxlength="240" placeholder="Explique o que o indicador mede e como é apurado." rows="3"></textarea>
+</div>
+</fieldset>
+<div class="campo-duo">
+<div class="campo">
+<label for="f-valor">Valor da meta <b class="req">*</b></label>
+<div class="com-unid">
+<input aria-describedby="e-valor f-unid-rot" autocomplete="off" id="f-valor" inputmode="decimal" placeholder="Ex.: 120" type="text"/>
+<span class="unid" id="f-unid-rot"></span>
+</div>
+<p class="erro" hidden="" id="e-valor" role="alert"></p>
+</div>
+<div class="campo">
+<label for="f-data">Data de criação</label>
+<input aria-describedby="f-data-aj" id="f-data" readonly="" type="text"/>
+<p class="ajuda" id="f-data-aj" style="margin:6px 0 0">Preenchida automaticamente.</p>
+</div>
+</div>
+<div class="campo">
+<label for="f-resp">Responsável pela meta <b class="req">*</b></label>
+<input aria-describedby="e-resp" autocomplete="off" id="f-resp" maxlength="80" placeholder="Ex.: Mariana Tavares · Coordenação de Monitoramento" type="text"/>
+<p class="erro" hidden="" id="e-resp" role="alert"></p>
+</div>
+<div class="campo-duo">
+<div class="campo">
+<label for="f-prazo">Data limite (prazo) <b class="req">*</b></label>
+<input aria-describedby="e-prazo f-prazo-aj" id="f-prazo" required="" type="date"/>
+<p class="ajuda" id="f-prazo-aj" style="margin:6px 0 0">Clique para escolher no calendário.</p>
+<p class="erro" hidden="" id="e-prazo" role="alert"></p>
+</div>
+</div>
+<fieldset class="campo" id="f-loc">
+<legend>Territórios e comunidades <b class="req">*</b></legend>
+<p class="ajuda" id="f-loc-aj">Marque um território para incluir todas as suas comunidades ou escolha só algumas comunidades.</p>
+<div class="loc-topo">
+<button class="lnk" id="f-loc-todos" type="button">Selecionar todos</button>
+<button class="lnk" id="f-loc-limpar" type="button">Limpar seleção</button>
+<span aria-live="polite" class="loc-cont" id="f-loc-cont"></span>
+</div>
+<div aria-describedby="e-loc f-loc-aj" class="loc-lista" id="f-loc-lista" tabindex="-1"></div>
+<p class="erro" hidden="" id="e-loc" role="alert"></p>
+</fieldset>
+<div class="jan-rod jan-rod-form">
+<button class="botao sec" data-fechar-meta="" type="button">Cancelar</button>
+<button class="botao" id="f-enviar" type="submit">Adicionar meta</button>
+</div>
+</form>
+</dialog>
+<div aria-live="polite" class="toast" hidden="" id="toast-meta" role="status"><span id="toast-txt"></span><button aria-label="Fechar aviso" id="toast-x" type="button">✕</button></div>
+
+
+
+
+</template>
+<template id="page-relatorios">
+<div class="tela">
+
+<main>
+<div class="cabeca">
+<div>
+
+<h1>Relatórios</h1>
+<p>Transforme os resultados do monitoramento em relatórios para análise e compartilhamento.</p>
+</div>
+<button class="botao gerar" type="button">Gerar relatório</button>
+</div>
+<div class="rel-grade">
+<section class="card campos" id="cfg">
+<h2>Configurar relatório</h2>
+<p class="leg">Defina o recorte e os indicadores para a exportação.</p>
+<label>Território<select id="f-terr"></select></label>
+<label>Comunidade<select id="f-com"></select></label>
+<label>Período<select id="f-per"></select></label>
+<div class="sec-t"><b>Indicadores do relatório</b><span id="cont"></span></div>
+<label for="f-cat">Categoria<select id="f-cat"></select></label>
+<div class="grupo" style="margin-top:14px"><span id="grupo-nome"></span> <small id="grupo"></small></div>
+<div class="ck" id="ck"></div>
+<p class="leg">Escolha a categoria para ver os indicadores disponíveis. Cada relatório cobre uma categoria.</p>
+<div class="sec-t"><b>Formato de saída</b></div>
+<div class="fmt">
+<label><input checked="" name="fmt" type="radio" value="pdf"/><span><b>PDF</b><small>Documento A4</small></span></label>
+<label><input name="fmt" type="radio" value="csv"/><span><b>CSV</b><small>Planilha de dados</small></span></label>
+</div>
+<div class="acao"><span class="leg" id="resumo" style="margin:0"></span><button class="botao gerar" type="button">Gerar relatório</button></div>
+</section>
+<section class="previa">
+<div class="prev-cab"><div><h2>Prévia do relatório</h2><p class="leg" id="prev-periodo" style="margin:0">Recorte aplicado</p></div><span class="leg" style="margin:0"><b style="color:var(--verde);font-weight:500">● Atualizada</b>   <span id="pag-info">A4 · 1 página</span></span></div>
+<div class="prev-box" id="prev-box"><div class="rel" id="rel"></div></div>
+<p class="leg" id="rod-prev" style="margin:14px 0 0"></p>
+</section>
+</div>
+<section class="card" style="margin-top:24px">
+<h2>Histórico de relatórios</h2>
+<p class="leg">Documentos gerados para os territórios acompanhados · disponíveis para consulta e download</p>
+<div class="rolagem"><table>
+<thead><tr><th>Nome</th><th>Período</th><th>Data</th><th>Formato</th><th>Ações</th></tr></thead>
+<tbody id="hist"></tbody>
+</table></div>
+</section>
+<p class="rodape">Exportações respeitam os filtros e indicadores selecionados.<br/><br/><span data-sync=""></span></p>
+</main>
+</div>
+<div class="toast" hidden="" id="toast" role="status"><span></span><button aria-label="Fechar" type="button">✕</button></div>
+
+
+
+
+
+</template>
+<script src="../ponte.js"></script></body>
+</html>

@@ -1,0 +1,75 @@
+@font-face{font-family:'Google Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url('assets/google-sans-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Google Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url('assets/google-sans-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'SISTD Material Symbols Local';font-style:normal;font-weight:400;font-display:block;src:url('assets/material-symbols-rounded.woff2') format('woff2')}
+/* Integration-specific selectors never change the native content grid, its padding or its ordering. */
+.sistd-symbol{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;font-feature-settings:'liga';-webkit-font-smoothing:antialiased}
+.sistd-native-nav{display:none!important}
+#sistd-nav[hidden],#sistd-nav [hidden],.sistd-notifications[hidden],.quick-demo-panel [hidden]{display:none!important}
+#sistd-nav{display:flex;flex-direction:column;gap:4px;padding:0;flex-shrink:0}
+#sistd-nav .si-nav-item{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;border:0;background:transparent;color:#FAF0E1;border-radius:7px;padding:10px 12px;text-align:left;font:400 14px/1.4 'Google Sans',sans-serif;flex-shrink:0;cursor:pointer}
+#sistd-nav .si-nav-label{flex:1;min-width:0;overflow-wrap:anywhere}
+#sistd-nav .si-nav-icon{width:20px;flex:0 0 20px;color:inherit;font-size:20px}
+#sistd-nav .si-chevron{width:20px;font-size:20px;margin-left:auto;color:inherit;transition:transform .2s}
+#sistd-nav .si-nav-item[aria-expanded=true] .si-chevron{transform:rotate(180deg)}
+#sistd-nav .si-nav-item:hover{background:rgba(250,240,225,.07)}
+#sistd-nav .si-nav-item.si-ancestor,#sistd-nav .si-nav-item.si-ancestor:hover{color:#FAAA28;font-weight:500;background:transparent}
+#sistd-nav .si-nav-item[aria-current=page],#sistd-nav .si-nav-item[aria-current=page]:hover{background:rgba(250,240,225,.12);color:#FAAA28;font-weight:500}
+#sistd-nav .si-submenu{display:flex;flex-direction:column;gap:4px;padding:0 0 0 16px;flex-shrink:0}
+#sistd-m4-options{display:grid;gap:2px}
+#sistd-m4-options button{width:100%;background:transparent;border:0;border-radius:7px;padding:11px 10px;text-align:left;color:#1E1E1E;font:400 12px 'Google Sans',sans-serif;cursor:pointer}
+#sistd-m4-options button[aria-checked=true]{background:#F1D5D6;color:#A0191E;font-weight:600}
+#si-profile-options button:disabled,#sistd-m4-options button:disabled{opacity:.55;cursor:not-allowed}
+.sistd-contas{display:grid;gap:4px;max-height:min(52vh,350px);overflow:auto}
+.sistd-contas button{display:grid;gap:4px;text-align:left;background:#FDF8F2;color:#1E1E1E;border:1px solid #DFD4C5;border-radius:7px;padding:9px 11px;cursor:pointer;font:inherit}
+.sistd-contas button:hover{background:#F1D5D6;border-color:#A0191E}.sistd-contas strong{font-weight:500}.sistd-contas small{color:#656565;font-size:12px}
+/* Only the surfaces of existing information-card icons are removed. */
+#sistid-content :is(.stat-icon,.metric-icon,.kpi-icon,.stat-top .chip,.stat-top .icon,.insight-metric-top .material-symbols-rounded,.kpis4 .ico.si-symbol),#contentMount .stat-icon{background:transparent!important;box-shadow:none!important}
+/* Existing metric cards: recolor, without introducing new metrics or affecting layout. */
+#contentMount .metric-layout>.metric-group:first-of-type,#sistid-content .metrics-grid>.metric-card:first-child,#sistid-content .stats-grid>.stat-card:first-child,#sistid-content .kpis>.card:first-child,#sistid-content .kpis4>.card:first-child,#sistid-content .stats>.stat:first-child,.overview-metrics>.overview-metric:first-child{background:#1E1E1E!important;border-color:#1E1E1E!important;color:#FAF0E1!important}
+#contentMount .metric-layout>.metric-group:nth-of-type(2),#sistid-content .metrics-grid>.metric-card:nth-child(2),#sistid-content .stats-grid>.stat-card:nth-child(2),#sistid-content .kpis>.card:nth-child(2),#sistid-content .kpis4>.card:nth-child(2),#sistid-content .stats>.stat:nth-child(2),.overview-metrics>.overview-metric:nth-child(2){background:#FAAA28!important;border-color:#FAAA28!important;color:#1E1E1E!important}
+#contentMount .metric-layout>.metric-group:nth-of-type(-n+2) :is(h2,.stat-number,.stat-top,.stat-note,.stat-icon,.si-symbol),#sistid-content :is(.metrics-grid>.metric-card,.stats-grid>.stat-card,.kpis>.card,.kpis4>.card,.stats>.stat):nth-child(-n+2) :is(h3,strong,small,span,p,.stat-top,.stat-number,.stat-note,.stat-foot,a,.ico,.icon),.overview-metrics>.overview-metric:nth-child(-n+2) :is(strong,.stat-label){color:inherit!important}
+#contentMount .metric-layout>.metric-group:nth-of-type(2) .metric-item+.metric-item{border-color:#D58D1C}
+#contentMount .metric-layout>.metric-group:first-of-type .metric-item+.metric-item{border-color:#656565}
+/* Exact notification-panel styles extracted from native module 5, with local tokens. */
+.sistd-notif-wrap{position:relative;display:flex;align-items:center;--borda:#DFD4C5;--cinza:#656565;--vermelho:#A0191E}
+.sistd-notifications{position:absolute;right:0;top:calc(100% + 9px);z-index:50;width:380px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 90px);overflow:auto;background:#FDF8F2;color:#1E1E1E;border:1px solid #DFD4C5;border-radius:7px;box-shadow:none}
+.sistd-notifications .sino-cab{padding:16px 18px 12px;border-bottom:1px solid #DFD4C5}.sistd-notifications .sino-cab b{display:block;font-size:15px;font-weight:600}.sistd-notifications .sino-cab small{font-size:12px;color:#656565}.sistd-notifications .sino-vazio{margin:0;padding:22px 18px;color:#656565;font-size:13px}
+@media(max-width:800px){.sistd-notif-wrap{position:static}.sistd-notifications{position:fixed;top:64px;right:8px}}
+#module-sidebar .sistd-m4-bottom{margin-top:250px;flex-shrink:0}#module-sidebar .sistd-m4-bottom button{display:flex;align-items:center;gap:12px;color:#FAF0E1;width:100%;background:transparent;border:0;padding:10px 12px;border-radius:7px;min-height:40px;font:400 14px/1.4 'Google Sans',sans-serif;text-align:left;cursor:pointer}#module-sidebar .sistd-m4-bottom button:hover{background:rgba(250,240,225,.07)}
+
+:where(.si-symbol,.sistd-symbol,.material-symbols-rounded),#sistid-shell .si-symbol{font-family:'Material Symbols Rounded','SISTD Material Symbols Local'!important;font-style:normal!important;font-weight:400!important;font-variant:normal!important;font-feature-settings:'liga' 1!important;-webkit-font-feature-settings:'liga' 1!important;font-variant-ligatures:common-ligatures!important;text-transform:none!important;letter-spacing:normal!important;white-space:nowrap!important;direction:ltr;-webkit-font-smoothing:antialiased}
+
+/* Uniform page-title scale; native placement, margin and layout are unchanged. */
+#contentMount .page-head h1,#sistid-content h1,.content-scroll .content h1{font-size:32px!important;font-weight:600!important;line-height:1.2!important;color:#A0191E!important}
+@media(max-width:800px){#contentMount .page-head h1,#sistid-content h1,.content-scroll .content h1{font-size:28px!important}}
+
+/* Preserve the allocated icon space, removing only its decorative tile. */
+#contentMount :is(.banner-icon,.offline-icon,.stat-icon,.list-icon,.activity-icon,.big,.feature-icon),
+#sistid-content :is(.submodule-icon,.red-icon,.yellow-icon,.blue-icon,.pale-icon,.task-icon,.folder-icon,.message-symbol,.record-icon,.learning-course-icon,.theme-option-icon,.stat-icon,.metric-icon,.kpi-icon,.ico.si-symbol,.chip:has(>.icon),.chip-sm:has(>.icon),.chip-lg:has(>.icon),.drop-icon,.document-row .file-icon,.record-card>.material-symbols-rounded,.timeline-date .material-symbols-rounded),
+.content-scroll .content .empty-icon{background:transparent!important;background-image:none!important;box-shadow:none!important}
+/* Indicator symbols use 24px; ordinary inline and action symbols use 20px. */
+#contentMount :is(.si-symbol,.material-symbols-rounded),#sistid-content :is(.si-symbol,.material-symbols-rounded,.icon),.content-scroll .content .material-symbols-rounded{font-size:20px!important;line-height:1}
+#contentMount :is(.stat-icon,.list-icon,.activity-icon) :is(.si-symbol,.material-symbols-rounded),
+#sistid-content :is(.submodule-icon,.stat-icon,.metric-icon,.kpi-icon,.stat-top,.insight-metric-top,.shortcut-top,.folder-icon,.record-icon,.learning-course-icon,.document-row .file-icon) :is(.si-symbol,.material-symbols-rounded,.icon),
+#sistid-content :is(.kpis4 .ico.si-symbol,.kpis .ico.si-symbol,.record-card>.material-symbols-rounded,.insight-metric-top>.material-symbols-rounded){font-size:24px!important;line-height:1}
+#sistid-content :is(.stat-top,.shortcut-top) .chip .icon{--icon-size:24px;width:24px;height:24px;flex-basis:24px}
+#sistid-content :is(.help-icon,.audit,.table-head,.legend,.note) .icon{font-size:16px!important;--icon-size:16px;width:16px;height:16px;flex-basis:16px}
+#sistid-content :is(.btn,.btn-action,.btn-secondary,.btn-tertiary,button) :is(.si-symbol,.material-symbols-rounded,.icon),#contentMount button .si-symbol,.content-scroll .content button .material-symbols-rounded{font-size:20px!important;line-height:1}
+#sistid-content :is(.btn,.btn-action,.btn-secondary,.btn-tertiary,button) .icon{--icon-size:20px;width:20px;height:20px;flex-basis:20px}
+/* The institutional header and sidebar keep their exact contextual icon sizes. */
+#sistid-header .si-icon-button .si-symbol,#sistid-header .si-more,.topbar .sistid-icon-button .material-symbols-rounded{font-size:24px!important}
+#sistid-nav .si-nav-icon,#sistd-nav .si-nav-icon,#sistd-nav .si-chevron{font-size:20px!important}
+@media(max-width:800px){#sistid-header .si-icon-button .si-symbol,#sistid-header .si-more,.topbar .sistid-icon-button .material-symbols-rounded{font-size:22px!important}}
+
+/* Exact profile menu presentation from Kit IA 3.4, for integration-created options. */
+#sistid-header .si-profile-menu,.topbar .sistid-profile-popover{position:absolute;right:0;top:calc(100% + 9px);width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow-y:auto;background:#FDF8F2;border:1px solid #DFD4C5;box-shadow:none;border-radius:7px;padding:9px;z-index:50}
+#sistid-header .si-profile-heading,.topbar .sistid-profile-popover .si-profile-heading{font-size:10px;font-weight:600;color:#656565;letter-spacing:.5px;text-transform:uppercase;padding:10px 11px 7px}
+#sistid-header .si-profile-menu .sistd-profile-option,.topbar .sistid-profile-popover .sistd-profile-option{display:block;width:100%;border:0;border-radius:7px;background:transparent;text-align:left;color:#1E1E1E;padding:11px 10px;font-family:'Google Sans',sans-serif;font-size:12px;font-weight:400;overflow-wrap:anywhere;cursor:pointer}
+#sistid-header .si-profile-menu .sistd-profile-option:hover,.topbar .sistid-profile-popover .sistd-profile-option:hover{background:#FDF8F2}
+#sistid-header .si-profile-menu .sistd-profile-option[aria-checked=true],.topbar .sistid-profile-popover .sistd-profile-option[aria-checked=true]{background:#F1D5D6;color:#A0191E;font-weight:600}
+#sistid-header .si-profile-menu .sistd-profile-option:disabled,.topbar .sistid-profile-popover .sistd-profile-option:disabled{opacity:.55;cursor:not-allowed}
+#sistd-m4-options{display:block}
+.topbar .sistid-profile-popover:has(#sistd-m4-options){display:block;inset:auto;top:calc(100% + 9px);right:0}
+.topbar .sistid-profile-popover:has(#sistd-m4-options) > :is(p,label,small,.sistid-profile){margin-top:10px}
+.topbar .sistid-profile-popover:has(#sistd-m4-options) > label:has(select){display:none}
+@media(max-width:800px){#sistid-header .si-profile-menu,.topbar .sistid-profile-popover{width:min(300px,calc(100vw - 16px))}}

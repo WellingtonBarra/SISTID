@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="SISTID — Perfis e permissões. Protótipo acadêmico." name="description"/>
+<title>SISTID | Perfis e permissões</title>
+<link href="../css/styles.css" rel="stylesheet"/>
+<script src="../js/theme.js"></script>
+<link href="../manifest.webmanifest" rel="manifest"/>
+<meta content="#A0191E" name="theme-color"/>
+<script>if(new URLSearchParams(location.search).get('sistid')==='1')document.documentElement.classList.add('sistid-embedded');</script>
+<script>if(new URLSearchParams(location.search).get('sistid')==='1'){const l=document.createElement('link');l.rel='stylesheet';l.href='../../shared/embed.css?v=admin-scroll-20261117';document.head.append(l);const s=document.createElement('script');s.src='../../shared/embed.js';s.async=false;s.defer=true;document.head.append(s);}</script>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=swap" rel="stylesheet"/>
+<link href="../css/estrutura.css" rel="stylesheet"/>
+<link href="../css/recomposicao.css" rel="stylesheet"/><link rel="stylesheet" href="../../padrao.css"><script src="../../inicio.js"></script></head>
+<body data-page="access">
+<div id="app-root"></div>
+<template id="page-template">
+<section class="page-head"><div><h1>Perfis e permissões</h1><div class="page-context">Controle de acesso</div><p>Gerencie os perfis do Módulo 1 e as atribuições especializadas informadas pelas demais equipes. Configure os direitos de cada perfil nos módulos 2 a 8. A integração com os serviços das equipes permanece pendente.</p></div><button class="btn btn-primary" id="newRoleButton" type="button"><span aria-hidden="true" class="si-symbol">add</span> Novo perfil</button></section>
+
+<section class="panel access-filter-panel"><h2>Localizar perfis</h2><div class="toolbar access-toolbar">
+<div class="filter-field"><label for="moduleRoleFilter">Módulo</label><select aria-label="Filtrar perfis por módulo" class="filter" id="moduleRoleFilter"></select></div>
+<div class="filter-field"><label for="roleSearch">Perfil ou função</label><input aria-label="Buscar perfis" class="filter access-role-search" id="roleSearch" placeholder="Buscar perfil ou função..." type="search"/></div>
+<span class="subtext" id="roleCount"></span>
+</div></section>
+<section class="panel new-role-panel hidden" id="newRolePanel"><h2>Novo perfil</h2><form class="new-role-form" id="newRoleForm"><div class="field"><label for="newRoleName">Nome do perfil</label><input id="newRoleName" maxlength="75" placeholder="Ex.: analista de pesquisa" required=""/></div><div class="field"><label for="newRoleModule">Módulo responsável</label><select id="newRoleModule"><option value="1">1 — Governança</option><option value="2">2 — Etnoconhecimento</option><option value="3">3 — Formação</option><option value="4">4 — Pesquisa</option><option value="5">5 — Monitoramento</option><option value="6">6 — Comunicação</option><option value="7">7 — Repositório</option><option value="8">8 — Base territorial</option></select></div><button class="btn btn-primary" type="submit">Criar perfil</button><button class="btn" id="cancelNewRole" type="button">Cancelar</button></form></section>
+<div class="role-directory" id="rolesGrid"></div><div class="notice"><b>Princípio de segurança:</b> perfis podem ser excluídos apenas se não houver usuários vinculados. O administrador principal permanece protegido. O direito de analisar solicitações permite aprovar ou recusar novos cadastros sem conceder a gestão geral de contas. A gestão geral já inclui essa função. Ao criar um perfil dos módulos 2–8, o direito demonstrativo de entrar no módulo é ativado; o endereço é definido na página <a href="modules.html">Módulos do SISTID</a>.</div>
+<div class="banner"><div class="banner-icon"><span aria-hidden="true" class="si-symbol">lock</span></div><div><strong>Permissões simuladas neste navegador, sem proteção de servidor</strong><p>As alterações ficam neste navegador, inclusive offline. Os módulos externos ainda precisam consultar e aplicar as permissões no servidor. Sem essa integração, os novos direitos são somente configurações demonstrativas.</p></div></div>
+</template>
+<script src="../js/data.js"></script>
+<script src="../js/roles.js"></script>
+<script src="../js/utils.js"></script><script src="../../perfis.js"></script><script src="../../contas.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/app.js"></script><script src="../js/structure-data.js"></script><script src="../js/estrutura.js"></script>
+<script src="../js/pages/access.js"></script>
+<script src="../js/offline.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../../ponte.js"></script></body>
+</html>
