@@ -799,3 +799,36 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden}
 #sistid-header .si-profile-menu{width:min(300px,calc(100vw - 16px))}
 }
 @media(prefers-reduced-motion:reduce){#sistid-sidebar,#sistid-sidebar .si-chevron{transition:none}}
+
+/* Acompanhamento formativo — conteúdo exclusivo do módulo 3. */
+#sistid-content .m3-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px;margin:0 0 24px}
+#sistid-content .m3-metrics .insight-metric-top{font-size:14px;font-weight:500;gap:8px}
+#sistid-content .m3-metrics .insight-metric-top .material-symbols-rounded{font-size:24px;background:transparent}
+#sistid-content .m3-metrics .insight-metric>strong{font-size:30px;line-height:1.2;overflow-wrap:anywhere}
+#sistid-content .m3-metrics .insight-metric>small{font-size:12px}
+#sistid-content .m3-trails{display:grid;gap:20px}
+#sistid-content .m3-trail{min-width:0;padding:24px}
+#sistid-content .m3-trail-header,#sistid-content .m3-step-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#sistid-content .m3-trail-header h2{font-size:24px;font-weight:500;margin:4px 0 8px;color:#A0191E}
+#sistid-content .m3-trail p,#sistid-content .m3-enrollment p{margin:8px 0;line-height:1.5}
+#sistid-content .m3-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin:12px 0;min-width:0}
+#sistid-content .m3-facts>div{min-width:0;display:grid;gap:4px;align-content:start}
+#sistid-content .m3-facts small,#sistid-content .m3-muted,#sistid-content .m3-updates small{font-size:12px;color:var(--muted,#656565);font-weight:400}
+#sistid-content .m3-facts strong{font-weight:500;font-size:14px;overflow-wrap:anywhere}
+#sistid-content .m3-trail-facts{padding:16px 0;border-block:1px solid #DFD4C5;margin:16px 0}
+#sistid-content .m3-timeline{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+#sistid-content .m3-step{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;min-width:0}
+#sistid-content .m3-step:not(:last-child)::before{content:'';position:absolute;left:15px;top:32px;bottom:-16px;width:2px;background:#DFD4C5}
+#sistid-content .m3-step-index{z-index:1;background:#A0191E;color:#FAF0E1;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:12px;font-weight:500}
+#sistid-content .m3-step-body{border:1px solid #DFD4C5;border-radius:7px;padding:16px;min-width:0;overflow-wrap:anywhere}
+#sistid-content .m3-step-head h3{font-size:18px;font-weight:500;margin:4px 0 0;line-height:1.4}
+#sistid-content .m3-prereq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#A0191E;font-size:13px}
+#sistid-content .m3-prereq .material-symbols-rounded,#sistid-content .m3-updates .material-symbols-rounded{font-size:20px;background:transparent}
+#sistid-content .m3-enrollment{padding:14px 0;margin-top:12px;border-top:1px solid #DFD4C5;min-width:0}
+#sistid-content .m3-updates{padding:14px 0 0;margin-top:12px;border-top:1px solid #DFD4C5}
+#sistid-content .m3-updates h4{font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;margin:0 0 8px}
+#sistid-content .m3-step-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#sistid-content .m3-person-progress{border-top:1px solid #DFD4C5;padding-top:16px;margin-top:20px}
+#sistid-content .m3-person-progress summary{cursor:pointer;font-weight:500;color:#A0191E;margin-bottom:12px}
+#sistid-content .m3-person-progress .progress-item{margin:12px 0}
+@media(max-width:600px){#sistid-content .m3-trail{padding:16px}#sistid-content .m3-step{grid-template-columns:26px minmax(0,1fr);gap:8px}#sistid-content .m3-step-index{width:26px;height:26px}#sistid-content .m3-step:not(:last-child)::before{left:12px;top:26px}#sistid-content .m3-step-body{padding:12px}#sistid-content .m3-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#sistid-content .m3-metrics .insight-metric{padding:12px}#sistid-content .m3-metrics .insight-metric>strong{font-size:24px}}
