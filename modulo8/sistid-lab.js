@@ -1217,7 +1217,7 @@ function render(){
  const activeView=view==='image'?'catalog':view==='bt-detail'?'bt-territories':view==='bt-community'?'bt-communities':view;
  $$('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===activeView));
  $('#connText').textContent=online?'Conectado (simulado)':'Offline (simulado)';
- const PL={map:'Mapa',catalog:'Catálogo de imagens',image:'Detalhe da imagem',compare:'Comparação temporal',thematic:'Mapas temáticos',audit:'Auditoria',sync:'Uso offline','bt-territories':'Base territorial · Terras','bt-detail':'Base territorial · Terra','bt-communities':'Base territorial · Comunidades','bt-community':'Base territorial · Comunidade','bt-alerts':'Base territorial · Alertas'};
+ const PL={map:'Mapa',catalog:'Catálogo de imagens',image:'Detalhe da imagem',compare:'Comparação temporal',thematic:'Mapas temáticos',audit:'Auditoria',sync:'Uso offline','bt-territories':'Terras','bt-detail':'Base territorial · Terra','bt-communities':'Comunidades','bt-community':'Base territorial · Comunidade','bt-alerts':'Alertas'};
  $('#locPag').textContent=PL[view]||'Mapa';
  $$('.nav button[data-view]').forEach(b=>{b.removeAttribute('aria-current');if(b.classList.contains('active'))b.setAttribute('aria-current','page');});
  const ini=n=>{const w=n.split(' ').filter(Boolean);return(w.length>1?w[0][0]+w[1][0]:n.slice(0,2)).toUpperCase();};
