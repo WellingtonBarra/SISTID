@@ -1,0 +1,20 @@
+#sistid-module-switch{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 11px;border:1px solid #d8d3cf;border-radius:8px;background:#fff;color:#a0191e;font:600 13px/1.15 "Google Sans",Arial,sans-serif;cursor:pointer;white-space:nowrap;margin-inline:4px}
+#sistid-module-switch:hover,#sistid-module-switch:focus-visible{background:#f9efec;border-color:#a0191e;outline:none}
+#sistid-portal-dialog{margin:auto;inset:0;box-sizing:border-box;width:min(500px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid #ddd0c9;border-radius:16px;background:#fff;color:#2f2724;box-shadow:0 20px 65px #0004;font:14px/1.4 "Google Sans",Arial,sans-serif;z-index:2147483000}
+#sistid-portal-dialog::backdrop{background:#211b18a6;backdrop-filter:blur(2px)}
+.portal-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#portal-title{margin:0;font-size:22px;line-height:1.3;color:#a0191e}
+#sistid-portal-dialog button{font:inherit;cursor:pointer}
+.portal-close{border:none;background:#f2eeeb;border-radius:8px;font-size:24px!important;width:36px;height:36px;line-height:1!important;color:#382b26}
+.portal-account{color:#76645c;margin:3px 0 16px}
+.portal-modules{display:grid;gap:7px}
+.portal-module{display:flex;align-items:center;gap:12px;background:#fcfaf8;color:#302522;border:1px solid #e5ddd8;border-radius:9px;padding:9px 11px;min-height:46px;text-align:left}
+.portal-module[aria-current=page]{border-color:#a0191e;background:#fbefec}
+.portal-module:disabled{opacity:.5;cursor:not-allowed!important}
+.portal-module:not(:disabled):hover{border-color:#a0191e}
+.portal-number{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:7px;background:#a0191e;color:#fff;font-weight:700}
+.portal-module small{margin-left:auto;color:#77635c;white-space:nowrap}
+.portal-dialog-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.portal-dialog-bottom button{border:1px solid #d9c9c0;border-radius:8px;background:#fff;color:#a0191e;padding:8px 12px}
+.portal-restricted-profile #si-profile-options button,.portal-restricted-profile #profileMenu button{display:none}
+@media(max-width:600px){#sistid-module-switch{padding:7px;margin-inline:0}#sistid-module-switch span{display:none}.portal-module{gap:8px}}
