@@ -16,5 +16,4 @@
 .portal-module small{margin-left:auto;color:#77635c;white-space:nowrap}
 .portal-dialog-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
 .portal-dialog-bottom button{border:1px solid #d9c9c0;border-radius:8px;background:#fff;color:#a0191e;padding:8px 12px}
-.portal-restricted-profile #si-profile-options button,.portal-restricted-profile #profileMenu button{display:none}
 @media(max-width:600px){#sistid-module-switch{padding:7px;margin-inline:0}#sistid-module-switch span{display:none}.portal-module{gap:8px}}
